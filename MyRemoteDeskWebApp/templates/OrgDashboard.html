@@ -1,8 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <title>MyRemoteDesk</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.7/css/all.css">
     <!-- Volt CSS -->
@@ -22,21 +24,13 @@
         src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.1/js/bootstrap-tooltip.js"></script>
     <!-- <script src="/static/visuals/custom.js"></script> -->
     <script src="/static/visuals/echarts.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.js"
-        integrity="sha512-taR40V17AK2+3RjqzCYkczb0/hTHuQCid0kBs0I2g6DqkFjkTcAIpsa+4PzGuWcRica2AOZQmz4pNPj4InFR8A=="
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.common.js"
-        integrity="sha512-kn4fARiLsrEj4/9vta8QR9+MmC40x+zuc7M+tihnyZk6hZrQkkxGaHrIGCYE6VZnIY/pOgLhDyqtOLtg/XenuQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.common.js"
-        integrity="sha512-kn4fARiLsrEj4/9vta8QR9+MmC40x+zuc7M+tihnyZk6hZrQkkxGaHrIGCYE6VZnIY/pOgLhDyqtOLtg/XenuQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.esm.js"
-        integrity="sha512-F+O/wYuPFPhKr+2lkkyK64aTUQD0FWytFO8LRxVnobX6rYcrUS7OPj+k5yk/mEe5SNZ3PbljhnjRNdnIM8yDqg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.css"
-        integrity="sha512-HGWrJz+Lr07phD0DNoLsSVwn3przno/eSLf1cGOrLzr6c7NUZROZJPhQdSPmLHNbsO0HP2UfUnpKTMiVxonEHw=="
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.10.2/viewer.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'html/vendor/chartist/dist/chartist.min.css' %}">
+    <script src="{% static 'html/vendor/chartist/dist/chartist.min.js' %}"></script>
+    <script src="{% static 'html/vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
     <!--Lottie Js-->
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
@@ -379,10 +373,10 @@
                             </div><br>
                             <div class="d-flex text-center justify-content-center align-items-center"
                                 role="contentinfo">
-                                <p class="font-weight-bold font-small mb-0"><span><a
-                                            href="https://www.narenderkeswani.com/">Made with &#128151 By NARENDER
-                                            KESWANI</a></span><span> , PRATHAMESH BHOSALE & CHINMAY VPAPARI</span></p>
-                            </div>
+                                <div class="font-weight-bold font-small mb-0"><span class="font-weight-bold font-small mb-0"><a
+                                            href="">Made with &#128151 By Shibin , Stalin
+                                            </a></span></div></div>p>
+                            </div></div>
                         </footer>
                     </div>
                 </div>
@@ -465,8 +459,9 @@
     <script src="/static/html/vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
 
     <!-- Charts -->
-    <script src="/static/html/vendor/chartist/dist/chartist.min.css"></script>
-    <script src="/static/html/vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+    <link rel="stylesheet" href="{% static 'html/vendor/chartist/dist/chartist.min.css' %}">
+    <script src="{% static 'html/vendor/chartist/dist/chartist.min.js' %}"></script>
+    <script src="{% static 'html/vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js' %}"></script>
 
     <!-- Datepicker -->
     <script src="/static/html/vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script>

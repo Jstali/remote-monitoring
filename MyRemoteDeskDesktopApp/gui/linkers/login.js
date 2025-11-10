@@ -1,19 +1,44 @@
-const mysql = require("mysql");
+const { Pool } = require("pg");
+const fs = require("fs");
+const path = require("path");
 
-const connection = mysql.createConnection({
-  host: "host",
-  user: "user",
-  password: "password",
-  database: "database",
-  port: 3306,
-});
+const logDir = path.join(__dirname, "..", "logs");
+if (!fs.existsSync(logDir)) {
+  fs.mkdirSync(logDir, { recursive: true });
+}
+const logFilePath = path.join(logDir, "monitoring.log");
 
-connection.connect((err) => {
-  if (err) {
-    return console.error("error: " + err.message);
+function logMessage(message, error = null) {
+  const entry = `[${new Date().toISOString()}] ${message}${error ? ` | ${error}` : ""}\n`;
+  fs.appendFile(logFilePath, entry, (err) => {
+    if (err) {
+      console.error("Failed to write log:", err);
+    }
+  });
+  if (error) {
+    console.error(message, error);
+  } else {
+    console.log(message);
   }
-  console.log("Connected to MySQL Server!");
+}
+
+const pool = new Pool({
+  host: "localhost",
+  user: "postgres",
+  password: "stali",
+  database: "remote_monitoring",
+  port: 5432,
 });
+
+pool
+  .connect()
+  .then((client) => {
+    client.release();
+    logMessage("Login screen connected to PostgreSQL");
+  })
+  .catch((err) => {
+    logMessage("Login screen PostgreSQL connection error", err.message);
+  });
 
 function getLogin() {
   var emailValue = document.getElementById("e_email").value;
@@ -21,26 +46,37 @@ function getLogin() {
   var pwdValue = document.getElementById("e_password").value;
 
   if (emailValue && pwdValue) {
-    connection.query(
-      "SELECT * FROM employee where e_email = ? and e_password =?",
-      [emailValue, pwdValue],
-      function (err, result, fields) {
-        if (result.length > 0) {
-          console.log("auth done!");
-          sessionStorage.setItem("e_name", result[0].e_name);
-          sessionStorage.setItem("e_id", result[0].id);
-          sessionStorage.setItem("o_id", result[0].o_id_id);
+    logMessage(`Login attempt for ${emailValue}`);
+    pool
+      .query(
+        "SELECT id, e_name, o_id_id FROM employee WHERE e_email = $1 AND e_password = $2",
+        [emailValue, pwdValue]
+      )
+      .then((result) => {
+        if (result.rows.length > 0) {
+          const user = result.rows[0];
+          logMessage(`Login success for employee ${user.e_name} (${user.id})`);
+          sessionStorage.setItem("e_name", user.e_name);
+          sessionStorage.setItem("e_id", user.id);
+          sessionStorage.setItem("o_id", user.o_id_id);
           window.location.href = "app.html";
         } else {
+          logMessage(`Login failed: invalid credentials for ${emailValue}`);
           Swal.fire({
             icon: "error",
             title: "Error",
             text: "Invalid Login",
           });
-          console.log("no result!");
         }
-      }
-    );
+      })
+      .catch((err) => {
+        logMessage("Login query failed", err.message);
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: "Unable to process login. Please check the connection.",
+        });
+      });
   }
   else
   {

@@ -1,7 +1,8 @@
+{% load static %}
 {% extends 'OrgDashboard.html' %}
 {% block body %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
-<script src="static/visuals/Chart.min.js"></script>
+<script src="{% static 'visuals/Chart.min.js' %}"></script>
 <div class="row align-items-center d-flex  justify-content-center">
     <div class="col-12 mb-4">
         <div class="card border-light shadow-sm components-section align-items-center d-flex  justify-content-center">
@@ -116,9 +117,13 @@
         url: request_url,
         success: function (data) {
             console.log("Responsee");
-            let prd_total = data['prd_total'];
-            let unprd_total = data['unprd_total'];
-            let undef_total = data['undef_total'];
+            if (!data || data['prd_total'] === undefined) {
+                $('#pieChart').replaceWith('<p class="text-center">No productivity data available for the selected date.</p>');
+                return;
+            }
+            let prd_total = Number(data['prd_total']) || 0;
+            let unprd_total = Number(data['unprd_total']) || 0;
+            let undef_total = Number(data['undef_total']) || 0;
             let total_time = undef_total + unprd_total + prd_total;
             makePie(prd_total, unprd_total, undef_total);
             console.log(total_time);
@@ -129,10 +134,12 @@
         }
     })
 
-    $("#updateContentBtn").click(fetchProds).preventDefault();
-
     function makePie(prd_total, unprd_total, undef_total) {
         var ctx = document.getElementById("pieChart");
+        if (!ctx) {
+            console.warn('Pie chart canvas not found.');
+            return;
+        }
         var data = {
             datasets: [{
                 data: [prd_total, unprd_total, undef_total],

@@ -1,0 +1,47 @@
+# Modern requirements - Compatible with Python 3.11+
+# Works out of the box with no setuptools issues
+
+# Core Django (LTS version - more stable and secure)
+Django==3.2.25
+
+# Database
+psycopg2-binary==2.9.9
+
+# Django Extensions
+django-extensions==3.2.3
+django-cors-headers==4.3.1
+django-crispy-forms==2.0
+django-widget-tweaks==1.5.0
+
+# REST Framework
+djangorestframework==3.14.0
+
+# Admin Enhancements
+django-allauth==0.57.0
+
+# CKEditor
+django-ckeditor==6.7.0
+
+# Storage
+django-storages==1.14
+
+# Tags
+django-taggit==4.0.0
+
+# Data Processing
+numpy==1.24.4
+pandas==2.0.3
+plotly==5.18.0
+matplotlib==3.7.5
+
+# Utilities
+pytz==2024.1
+python-dateutil==2.8.2
+fuzzywuzzy==0.18.0
+random-password-generator==2.2.0
+pillow==10.2.0
+requests==2.31.0
+
+# Environment variables
+python-decouple==3.8
+

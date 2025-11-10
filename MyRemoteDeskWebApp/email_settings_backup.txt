@@ -1,0 +1,41 @@
+# Email Settings Backup
+
+## Current Settings (Gmail SMTP with TLS):
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_USE_TLS = True
+EMAIL_PORT = 587
+EMAIL_HOST_USER = "betanxzen@gmail.com"
+EMAIL_HOST_PASSWORD = "xsdqwauqzamdlmvn"
+
+## Alternative 1: Gmail with SSL (Port 465)
+# Try this if TLS doesn't work
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = True
+EMAIL_PORT = 465
+EMAIL_HOST_USER = "betanxzen@gmail.com"
+EMAIL_HOST_PASSWORD = "xsdqwauqzamdlmvn"
+
+## Alternative 2: Console Backend (For Testing)
+# Use this to print emails to terminal instead of sending
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+## Alternative 3: File Backend (For Testing)
+# Saves emails as files instead of sending
+EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+EMAIL_FILE_PATH = '/tmp/app-emails'
+
+## How to Change:
+1. Open: MyRemoteDesk/settings.py
+2. Find the EMAIL_* settings (around line 150)
+3. Replace with one of the alternatives above
+4. Restart Django: python manage.py runserver
+5. Test again
+
+## App Password Format:
+- WITH spaces (from Google): xsdq wauq zamd lmvn
+- WITHOUT spaces (for Django): xsdqwauqzamdlmvn
+- ALWAYS remove spaces in settings.py!
+

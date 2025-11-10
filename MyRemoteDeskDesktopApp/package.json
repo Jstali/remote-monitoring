@@ -4,17 +4,16 @@
   "description": "A minimal Electron application",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "./node_modules/.bin/electron ."
   },
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^1.8.4"
   },
   "dependencies": {
-    "axios": "^0.25.0",
-    "electron-active-window": "^0.0.6",
+    "axios": "^1.13.2",
+    "electron": "^39.1.1",
     "electron-get-location": "^1.0.1",
-    "mysql": "^2.18.1",
+    "pg": "^8.13.1",
     "python-shell": "^3.0.1"
   }
 }

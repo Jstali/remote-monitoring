@@ -381,7 +381,7 @@ def report_emp(request):
         message = f'Name : {cname}, Email : {cemail}, Problem : {ptype}, Query : {cquery}'
         email_from = settings.EMAIL_HOST_USER
         recipient_list = ["narender.rk10@gmail.com",
-                          "2021.narender.keswani@ves.ac.in",
+                          "2021..keswani@ves.ac.in",
                           "2021.prathamesh.bhosale@ves.ac.in",
                           "2021.chinmay.vyapari@ves.ac.in"]
         send_mail(subject, message, email_from, recipient_list)
@@ -404,10 +404,16 @@ def add_emp(request):
         if empObj:
             subject = 'MyRemoteDesk - Login Info'
             org_name = request.session['o_name']
-            message = f'Name : {e_name}, \n Email : {e_email}, \n Password : {e_password} \n Organization : {org_name}, \n FROM - MyRemoteDesk \n Developed by Narender Keswani, Prathamesh Bhosale, Chinmay Vpapari'
+            message = f'Name : {e_name}, \n Email : {e_email}, \n Password : {e_password} \n Organization : {org_name}, \n FROM - MyRemoteDesk \n Developed by Shibin, Stalin'
             email_from = settings.EMAIL_HOST_USER
-            send_mail(subject, message, email_from, [e_email])
-            messages.success(request, "Employee was added successfully!")
+            
+            # Try to send email with error handling
+            try:
+                send_mail(subject, message, email_from, [e_email], fail_silently=False)
+                messages.success(request, f"Employee added successfully! Login credentials sent to {e_email}")
+            except Exception as e:
+                messages.warning(request, f"Employee added but email failed to send. Error: {str(e)}. Please manually share credentials: Email={e_email}, Password={e_password}")
+            
             return HttpResponseRedirect('/create-emp')
         else:
             messages.error(request, "Some error was occurred!")
@@ -1152,16 +1158,38 @@ def user_view_attendance(request):
     e_id = request.session['u_id']
     if request.method=='POST':
         m_date = request.POST['date_log']
-        m_date = datetime.datetime.strptime(m_date, '%Y-%m-%d')
-        m_date = datetime.datetime.strftime(m_date, '%Y-%#m-%#d')
-        attendance_logs = list(AttendanceLogs.objects.filter(e_id=e_id,a_date=m_date).values_list('a_date','a_ip_address','a_time_zone','a_lat','a_long'))[0]
-        logged_in_time = list(AttendanceLogs.objects.filter(e_id=e_id,a_date=m_date, a_status=1).values_list('a_time'))[0][0]
-        logged_out_time = list(AttendanceLogs.objects.filter(e_id=e_id,a_date=m_date, a_status=0).values_list('a_time'))[0][0]
-        logged_in_time = datetime.datetime.fromtimestamp(int(logged_in_time)).strftime('%H:%M:%S')
-        logged_out_time = datetime.datetime.fromtimestamp(int(logged_out_time)).strftime('%H:%M:%S')
-        total_time_logged = datetime.datetime.strptime(logged_out_time,"%H:%M:%S") - datetime.datetime.strptime(logged_in_time,"%H:%M:%S")
+        try:
+            selected_date = datetime.datetime.strptime(m_date, '%Y-%m-%d')
+        except ValueError:
+            messages.error(request, "Invalid date format provided.")
+            return render(request, 'UserAttendance.html')
+
+        # Format date as stored in the database (e.g., 2025-1-5)
+        formatted_date = selected_date.strftime('%Y-%m-%d').replace('-0', '-')
+
+        attendance_qs = AttendanceLogs.objects.filter(e_id=e_id, a_date=formatted_date)
+        if not attendance_qs.exists():
+            messages.warning(request, "No attendance data found for the selected date.")
+            return render(request, 'UserAttendance.html')
+
+        attendance_logs = attendance_qs.values_list('a_date', 'a_ip_address', 'a_time_zone', 'a_lat', 'a_long').first()
+
+        logged_in_timestamp = attendance_qs.filter(a_status=1).values_list('a_time', flat=True).first()
+        logged_out_timestamp = attendance_qs.filter(a_status=0).values_list('a_time', flat=True).first()
+
+        if logged_in_timestamp is None or logged_out_timestamp is None:
+            messages.warning(request, "Incomplete attendance data for the selected date.")
+            return render(request, 'UserAttendance.html')
+
+        logged_in_time = datetime.datetime.fromtimestamp(int(logged_in_timestamp)).strftime('%H:%M:%S')
+        logged_out_time = datetime.datetime.fromtimestamp(int(logged_out_timestamp)).strftime('%H:%M:%S')
+        total_time_logged = datetime.datetime.strptime(logged_out_time, "%H:%M:%S") - datetime.datetime.strptime(logged_in_time, "%H:%M:%S")
+
         context = {
-             'attendance_logs':list(attendance_logs), 'logged_in_time':logged_in_time, 'logged_out_time':logged_out_time, 'total_time_logged':total_time_logged
+            'attendance_logs': list(attendance_logs),
+            'logged_in_time': logged_in_time,
+            'logged_out_time': logged_out_time,
+            'total_time_logged': total_time_logged
         }
         return render(request, 'UserAttendance.html', context)
     return render(request, 'UserAttendance.html')

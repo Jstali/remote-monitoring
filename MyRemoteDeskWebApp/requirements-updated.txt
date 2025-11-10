@@ -1,0 +1,76 @@
+# Updated requirements for Python 3.11+ compatibility
+# MyRemoteDesk Web Application Dependencies
+
+# Core Django
+Django==3.2.25
+dj-database-url==0.5.0
+dj-static==0.0.6
+
+# Django Extensions
+django-extensions==3.2.3
+django-heroku==0.3.1
+
+# Admin Tools
+django-admin-thumbnails==0.2.8
+django-admin-view-permission==2.0.0
+
+# Authentication & Authorization
+django-allauth==0.54.0
+
+# Forms & UI
+django-bootstrap4==22.3
+django-crispy-forms==2.0
+django-widget-tweaks==1.5.0
+
+# CKEditor
+django-ckeditor==6.7.0
+django-js-asset==2.1.0
+
+# CORS
+django-cors-headers==4.3.1
+
+# REST Framework
+djangorestframework==3.14.0
+django-rest-passwordreset==1.4.0
+
+# Email & Templating
+django-templated-mail==1.1.1
+
+# Storage
+django-storages==1.14
+
+# Tags & Categories
+django-taggit==4.0.0
+
+# Tree Structures
+django-mptt==0.14.0
+
+# Utilities
+django-model-utils==4.3.1
+django-currencies==0.10.1
+
+# Database - PostgreSQL
+psycopg2-binary==2.9.9
+
+# Environment Variables
+django-environ==0.11.2
+
+# Data Processing
+numpy==1.24.4
+pandas==2.0.3
+plotly==5.18.0
+
+# Utilities
+pytz==2024.1
+fuzzywuzzy==0.18.0
+random-password-generator==2.2.0
+
+# Debug Tools (Development only)
+django-debug-toolbar==4.2.0
+
+# API Framework
+djangorestframework==3.14.0
+
+# Note: Removed Windows-specific packages (pywin32, pywin32-ctypes, uiautomation)
+# Note: Removed deprecated packages (django-tastypie, django-rest-framework)
+

@@ -4,18 +4,36 @@ import json
 import datetime
 import sys
 import plotly.graph_objects as go
-import mysql.connector
-import datetime
+import psycopg2
+from dateutil import parser
+import os
 
 if sys.platform in ['Windows', 'win32', 'cygwin']:
     import win32gui
     import uiautomation as auto
 
-connectiondb = mysql.connector.connect(host="host", user="user", password="password", database="database", port=3306)
+LOG_DIR = os.path.join(os.path.dirname(__file__), '..', 'logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+LOG_PATH = os.path.join(LOG_DIR, 'monitoring.log')
+
+def log_message(message):
+    timestamp = datetime.datetime.now().isoformat()
+    with open(LOG_PATH, 'a') as log_file:
+        log_file.write(f'[{timestamp}] [moni.py] {message}\n')
+    print(message)
+
+connectiondb = psycopg2.connect(
+    host="localhost",
+    user="postgres",
+    password="stali",
+    dbname="remote_monitoring",
+    port=5432,
+)
+connectiondb.autocommit = True
 cursordb = connectiondb.cursor()
 
 b = list()
-print(connectiondb)
+log_message("moni.py connected to PostgreSQL")
 
 class AcitivyList:
     def __init__(self, activities):
@@ -130,9 +148,8 @@ def get_active_window():
         window = win32gui.GetForegroundWindow()
         _active_window_name = win32gui.GetWindowText(window)
     else:
-        print("sys.platform={platform} is not supported."
-              .format(platform=sys.platform))
-        print(sys.version)
+        log_message("Active window capture not supported on platform {platform}".format(platform=sys.platform))
+        log_message(sys.version)
     return _active_window_name
 
 
@@ -143,9 +160,8 @@ def get_chrome_url():
         edit = chromeControl.EditControl()
         return 'https://' + edit.GetValuePattern().Value
     else:
-        print("sys.platform={platform} is not supported."
-              .format(platform=sys.platform))
-        print(sys.version)
+        log_message("Chrome URL capture not supported on platform {platform}".format(platform=sys.platform))
+        log_message(sys.version)
     return _active_window_name
 
 
@@ -158,7 +174,7 @@ def show_activity():
             a = json.load(jsonfile)
             e = a['activities']
     except Exception:
-        print("no json data")
+        log_message("No existing activities.json data")
         exit(0)
 
     for i in e:
@@ -170,14 +186,13 @@ def show_activity():
         sed = 0
         for j in i["time_entries"]:
             sed = sed + int(j["minutes"])*60 + \
-                int(j["seconds"])+int(j["hours"])*3600
+                int(j["seconds"]) + int(j["hours"])*3600
             tot = tot+sed
         d.append(sed)
 
     kek = time.strftime("%H:%M:%S", time.gmtime(tot))
     kek = "Time used : "+kek
-    print(b)
-    print(d)
+    log_message(f"Activity summary buckets={b} durations={d}")
     combineBD = zip(b, d)
     zipped_list = list(combineBD)
 
@@ -192,7 +207,7 @@ def record(active_window_name, activity_name, start_time, activeList, first_time
     try:
         al = activeList.initialize_me()
     except Exception:
-        print('No json')
+        log_message('No JSON data available when initializing activity list')
 
     try:
         while True:
@@ -207,17 +222,15 @@ def record(active_window_name, activity_name, start_time, activeList, first_time
                     new_window_name = l.get_chrome_url_x()
 
             if active_window_name != new_window_name:
-                print(active_window_name)
                 activity_name = active_window_name
                 al = activity_name
-                print(al)
-                print(type(al))
+                log_message(f"Active window changed from {active_window_name} to {new_window_name}")
                 ct = datetime.datetime.now()
                 sql = "INSERT INTO monitoring (m_title, m_log_ts, e_id_id, o_id_id) VALUES (%s, %s, %s, %s)"
                 val = (al, ct, e_id, o_id)
                 cursordb.execute(sql, val)
                 connectiondb.commit()
-                print(cursordb.rowcount, "record inserted.")
+                log_message(f"monitoring row inserted count={cursordb.rowcount}")
 
                 if not first_time:
                     end_time = datetime.datetime.now()

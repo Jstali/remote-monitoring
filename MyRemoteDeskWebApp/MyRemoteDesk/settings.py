@@ -12,11 +12,8 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 
 from pathlib import Path
 import os
-from django.db.backends.mysql.base import DatabaseWrapper
 
 from django.contrib.messages import constants as messages
-
-DatabaseWrapper.data_types['DateTimeField'] = 'datetime'
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +29,7 @@ SECRET_KEY = '@)*o4atp!1p^sy0^zxc9u7i-47qu7esh34hl35xo5%_^ki=6ow'
 DEBUG = True
 
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 
 
 # Application definition
@@ -85,15 +82,12 @@ WSGI_APPLICATION = 'MyRemoteDesk.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'nameofdatabase',
-        'USER': 'nameofuser',
-        'PASSWORD': 'yourpassword',
-        'HOST': 'localhost/custom host',
-        'PORT': '3306/custom port',
-        'OPTIONS': {
-            'sql_mode': 'traditional',
-        },
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'remote_monitoring',
+        'USER': 'postgres',
+        'PASSWORD': 'stali',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
@@ -153,9 +147,13 @@ MESSAGE_TAGS = {
     messages.ERROR: 'alert-danger',
 }
 
+# Email Configuration
+# Gmail SMTP Configuration
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'host'
+EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
-EMAIL_HOST_USER = "emailAddress@example.com"
-EMAIL_HOST_PASSWORD = "password"
+EMAIL_HOST_USER = "betanxzen@gmail.com"
+EMAIL_HOST_PASSWORD = "thbiuohwhhglqqfx"  # App password without spaces
+DEFAULT_FROM_EMAIL = "betanxzen@gmail.com"
+SERVER_EMAIL = "betanxzen@gmail.com"

@@ -1,8 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <title>MyRemoteDesk</title>
+    <title>Employee Portal</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.7/css/all.css">
     <!-- Volt CSS -->
@@ -246,9 +248,8 @@
                             </div><br>
                             <div class="d-flex text-center justify-content-center align-items-center"
                                 role="contentinfo">
-                                <p class="font-weight-bold font-small mb-0"><span><a
-                                            href="https://www.narenderkeswani.com/">Made with &#128151 By NARENDER
-                                            KESWANI</a></span><span> , PRATHAMESH BHOSALE & CHINMAY VPAPYARI</span></p>
+                                <div class="font-weight-bold font-small mb-0"><span class="font-weight-bold font-small mb-0"><a
+                                            href="">Made with &#128151 By Shibin , Stalin</a></span></div>
                             </div>
                         </footer>
                     </div>
@@ -318,7 +319,8 @@
     <script src="/static/html/vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
 
     <!-- Charts -->
-    <script src="/static/html/vendor/chartist/dist/chartist.min.css"></script>
+    <link rel="stylesheet" href="/static/html/vendor/chartist/dist/chartist.min.css">
+    <script src="/static/html/vendor/chartist/dist/chartist.min.js"></script>
     <script src="/static/html/vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
 
     <!-- Datepicker -->
