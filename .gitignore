@@ -4,3 +4,4 @@ MyRemoteDeskDesktopApp/node_modules/
 .cursor/rules/kluster-code-verify.mdc
 .kluster
 dist/
+node_modules/
