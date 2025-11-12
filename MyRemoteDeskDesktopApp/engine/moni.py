@@ -3,10 +3,10 @@ import time
 import json
 import datetime
 import sys
-import plotly.graph_objects as go
 import psycopg2
 from dateutil import parser
 import os
+import subprocess
 
 if sys.platform in ['Windows', 'win32', 'cygwin']:
     import win32gui
@@ -14,7 +14,7 @@ if sys.platform in ['Windows', 'win32', 'cygwin']:
 
 LOG_DIR = os.path.join(os.path.dirname(__file__), '..', 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)
-LOG_PATH = os.path.join(LOG_DIR, 'monitoring.log')
+LOG_PATH = os.path.join(LOG_DIR, 'application.log')
 
 def log_message(message):
     timestamp = datetime.datetime.now().isoformat()
@@ -138,8 +138,10 @@ class TimeEntry:
 
 
 def url_to_name(url):
+    if not url or '//' not in url:
+        return "Unknown"
     string_list = url.split('/')
-    return string_list[2]
+    return string_list[2] if len(string_list) > 2 and string_list[2] else "Unknown"
 
 
 def get_active_window():
@@ -147,6 +149,35 @@ def get_active_window():
     if sys.platform in ['Windows', 'win32', 'cygwin']:
         window = win32gui.GetForegroundWindow()
         _active_window_name = win32gui.GetWindowText(window)
+    elif sys.platform == 'darwin':
+        try:
+            script = '''
+                tell application "System Events"
+                    set frontApp to first application process whose frontmost is true
+                    set appName to name of frontApp
+                    if (count of windows of frontApp) is greater than 0 then
+                        set windowTitle to name of front window of frontApp
+                        if windowTitle is missing value then
+                            return appName
+                        else
+                            return appName & " - " & windowTitle
+                        end if
+                    else
+                        return appName
+                    end if
+                end tell
+            '''
+            _active_window_name = subprocess.check_output(
+                ['osascript', '-e', script],
+                stderr=subprocess.STDOUT
+            ).decode('utf-8').strip()
+        except subprocess.CalledProcessError as e:
+            message = e.output.decode('utf-8').strip() if e.output else str(e)
+            log_message(f"macOS active window capture failed: {message}")
+            _active_window_name = None
+        except Exception as e:
+            log_message(f"macOS active window capture error: {e}")
+            _active_window_name = None
     else:
         log_message("Active window capture not supported on platform {platform}".format(platform=sys.platform))
         log_message(sys.version)
@@ -159,10 +190,24 @@ def get_chrome_url():
         chromeControl = auto.ControlFromHandle(window)
         edit = chromeControl.EditControl()
         return 'https://' + edit.GetValuePattern().Value
+    elif sys.platform == 'darwin':
+        try:
+            script = '''
+                tell application "Google Chrome"
+                    if not (exists (window 1)) then return ""
+                    return URL of active tab of window 1
+                end tell
+            '''
+            url = subprocess.check_output(['osascript', '-e', script]).decode('utf-8').strip()
+            return url
+        except subprocess.CalledProcessError as e:
+            log_message(f"macOS Chrome URL capture failed: {e.output.decode('utf-8').strip() if e.output else e}")
+        except Exception as e:
+            log_message(f"macOS Chrome URL capture error: {e}")
     else:
         log_message("Chrome URL capture not supported on platform {platform}".format(platform=sys.platform))
         log_message(sys.version)
-    return _active_window_name
+    return None
 
 
 def show_activity():
@@ -214,15 +259,24 @@ def record(active_window_name, activity_name, start_time, activeList, first_time
             previous_site = ""
             if sys.platform not in ['linux', 'linux2']:
                 new_window_name = get_active_window()
-                if 'Google Chrome' in new_window_name:
+                if new_window_name and 'Google Chrome' in new_window_name:
                     new_window_name = url_to_name(get_chrome_url())
             if sys.platform in ['linux', 'linux2']:
                 new_window_name = l.get_active_window_x()
                 if 'Google Chrome' in new_window_name:
                     new_window_name = l.get_chrome_url_x()
 
+            if not new_window_name:
+                new_window_name = "Unknown"
+
+            if first_time:
+                active_window_name = new_window_name
+                start_time = datetime.datetime.now()
+                first_time = False
+                continue
+
             if active_window_name != new_window_name:
-                activity_name = active_window_name
+                activity_name = active_window_name or "Unknown"
                 al = activity_name
                 log_message(f"Active window changed from {active_window_name} to {new_window_name}")
                 ct = datetime.datetime.now()
@@ -232,25 +286,23 @@ def record(active_window_name, activity_name, start_time, activeList, first_time
                 connectiondb.commit()
                 log_message(f"monitoring row inserted count={cursordb.rowcount}")
 
-                if not first_time:
-                    end_time = datetime.datetime.now()
-                    time_entry = TimeEntry(start_time, end_time, 0, 0, 0, 0)
-                    time_entry._get_specific_times()
+                end_time = datetime.datetime.now()
+                time_entry = TimeEntry(start_time, end_time, 0, 0, 0, 0)
+                time_entry._get_specific_times()
 
-                    exists = False
-                    for activity in activeList.activities:
-                        if activity.name == activity_name:
-                            exists = True
-                            activity.time_entries.append(time_entry)
+                exists = False
+                for activity in activeList.activities:
+                    if activity.name == activity_name:
+                        exists = True
+                        activity.time_entries.append(time_entry)
 
-                    if not exists:
-                        activity = Activity(activity_name, [time_entry])
-                        activeList.activities.append(activity)
-                    with open('activities.json', 'w') as json_file:
-                        json.dump(activeList.serialize(), json_file,
-                                  indent=4, sort_keys=True)
-                        start_time = datetime.datetime.now()
-                first_time = False
+                if not exists:
+                    activity = Activity(activity_name, [time_entry])
+                    activeList.activities.append(activity)
+                with open('activities.json', 'w') as json_file:
+                    json.dump(activeList.serialize(), json_file,
+                              indent=4, sort_keys=True)
+                start_time = datetime.datetime.now()
                 active_window_name = new_window_name
 
             time.sleep(1)
@@ -262,7 +314,7 @@ def record(active_window_name, activity_name, start_time, activeList, first_time
 
 
 def mainRecord(e_id, o_id):
-    active_window_name = str()
+    active_window_name = ""
     activity_name = ""
     start_time = datetime.datetime.now()
     activeList = AcitivyList([])

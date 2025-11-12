@@ -9,6 +9,7 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse, JsonResponse
+from django.utils.http import urlencode
 
 import math
 import random
@@ -25,6 +26,21 @@ import plotly.express as px
 from plotly.offline import plot
 import plotly.graph_objs as go
 import pandas as pd
+
+from app.services.monitoring import (
+    MonitoringFilter,
+    ISO_DATE_FORMAT,
+    filter_monitoring_details,
+    filter_monitoring_logs,
+    filter_power_events,
+    filter_screenshots,
+    summarize as summarize_monitoring,
+)
+from app.utils.export_helpers import (
+    stream_csv_response,
+    screenshot_zip_response,
+    pdf_report_response,
+)
 
 pwo = PasswordGenerator()
 # Create your views here.
@@ -712,9 +728,7 @@ def view_app_web(request):
         o_id = request.session['o_id']
         e_id = request.POST['e_id']
         m_date = request.POST['date_log']
-        m_date_f1 = datetime.datetime.strptime(m_date, '%Y-%m-%d')
-        m_date_f2 = datetime.datetime.strftime(m_date_f1, '%Y-%m-%d')
-        moni_details = Monitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, m_log_ts__startswith=m_date_f2).exclude(m_title="").values()
+        moni_details = Monitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, m_log_ts__startswith=m_date).exclude(m_title="").values()
         return render(request, 'ViewMoniLogs.html', {"msg": moni_details})
     else:
         o_id = request.session['o_id']
@@ -727,9 +741,7 @@ def user_view_app_web(request):
         o_id = request.session['u_oid']
         e_id = request.session['u_id']
         m_date = request.POST['date_log']
-        m_date_f1 = datetime.datetime.strptime(m_date, '%Y-%m-%d')
-        m_date_f2 = datetime.datetime.strftime(m_date_f1, '%Y-%m-%d')
-        moni_details = Monitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, m_log_ts__startswith=m_date_f2).exclude(m_title="").values()
+        moni_details = Monitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, m_log_ts__startswith=m_date).exclude(m_title="").values()
         return render(request, 'EmpViewMoniLogs.html', {"msg": moni_details})
     else:
         return render(request, 'EmpSelectMoniEmp.html')
@@ -740,9 +752,7 @@ def depth_view_app_web(request):
         o_id = request.session['o_id']
         e_id = request.POST['e_id']
         md_date = request.POST['date_log']
-        md_date_f1 = datetime.datetime.strptime(md_date, '%Y-%m-%d')
-        md_date_f2 = datetime.datetime.strftime(md_date_f1, '%Y-%#m-%#d')
-        depth_moni_details = MonitoringDetails.objects.filter(o_id_id=o_id, e_id_id=e_id,  md_date__startswith=md_date_f2).exclude(md_title="").values()
+        depth_moni_details = MonitoringDetails.objects.filter(o_id_id=o_id, e_id_id=e_id,  md_date__startswith=md_date).exclude(md_title="").values()
         return render(request, 'ViewDepthMoniLogs.html', {"msg": depth_moni_details})
     else:
         o_id = request.session['o_id']
@@ -755,25 +765,10 @@ def user_depth_view_app_web(request):
         o_id = request.session['u_oid']
         e_id = request.session['u_id']
         md_date = request.POST['date_log']
-        md_date_f1 = datetime.datetime.strptime(md_date, '%Y-%m-%d')
-        md_date_f2 = datetime.datetime.strftime(md_date_f1, '%Y-%#m-%#d')
-        depth_moni_details = MonitoringDetails.objects.filter(o_id_id=o_id, e_id_id=e_id,  md_date__startswith=md_date_f2).exclude(md_title="").values()
+        depth_moni_details = MonitoringDetails.objects.filter(o_id_id=o_id, e_id_id=e_id,  md_date__startswith=md_date).exclude(md_title="").values()
         return render(request, 'EmpViewDepthMoniLogs.html', {"msg": depth_moni_details})
     else:
         return render(request, 'EmpSelectDepthMoniEmp.html')
-
-@user_login_required
-def user_profile(request):
-    if request.method == 'GET':
-        o_id = request.session['u_oid']
-        e_id = request.session['u_id']
-        emp_details = Employee.objects.filter(o_id_id=o_id, id=e_id).first()
-        count_no_of_total_tasks = Task.objects.filter(o_id_id=o_id, e_id_id=e_id).count()
-        count_no_of_completed_tasks = Task.objects.filter(o_id_id=o_id, e_id_id=e_id, t_status="completed").count()
-        count_no_of_pending_tasks = count_no_of_total_tasks - count_no_of_completed_tasks
-        pel_details = Project_Employee_Linker.objects.filter(o_id_id=o_id, e_id_id=e_id).values_list('p_id_id', flat=True)
-        project_details = Project.objects.filter(id__in=pel_details).values()
-        return render(request, 'EmpProfile.html', {"msg": emp_details, "msg1": count_no_of_total_tasks, "msg2": count_no_of_completed_tasks, "msg3": count_no_of_pending_tasks, "msg4": project_details})
 
 @org_login_required
 def ss_monitoring(request):
@@ -781,9 +776,7 @@ def ss_monitoring(request):
         o_id = request.session['o_id']
         e_id = request.POST['e_id']
         ss_date = request.POST['date_log']
-        ss_date_f1 = datetime.datetime.strptime(ss_date, '%Y-%m-%d')
-        ss_date_f2 = datetime.datetime.strftime(ss_date_f1, '%Y-%#m-%#d')
-        ss_moni_details = ScreenShotsMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, ssm_log_ts__startswith=ss_date_f2).values()
+        ss_moni_details = ScreenShotsMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, ssm_log_ts__startswith=ss_date).values()
         return render(request, 'ViewSSMoniLogs.html', {"msg": ss_moni_details})
     else:
         o_id = request.session['o_id']
@@ -796,9 +789,7 @@ def user_ss_monitoring(request):
         o_id = request.session['u_oid']
         e_id = request.session['u_id']
         ss_date = request.POST['date_log']
-        ss_date_f1 = datetime.datetime.strptime(ss_date, '%Y-%m-%d')
-        ss_date_f2 = datetime.datetime.strftime(ss_date_f1, '%Y-%#m-%#d')
-        ss_moni_details = ScreenShotsMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, ssm_log_ts__startswith=ss_date_f2).values()
+        ss_moni_details = ScreenShotsMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, ssm_log_ts__startswith=ss_date).values()
         return render(request, 'EmpViewSSMoniLogs.html', {"msg": ss_moni_details})
     else:
         return render(request, 'EmpSelectSSMoniEmp.html')
@@ -809,9 +800,7 @@ def power_monitoring(request):
         o_id = request.session['o_id']
         e_id = request.POST['e_id']
         pm_date = request.POST['date_log']
-        pm_date_f1 = datetime.datetime.strptime(pm_date, '%Y-%m-%d')
-        pm_date_f2 = datetime.datetime.strftime(pm_date_f1, '%Y-%#m-%#d')
-        ss_power_details = PowerMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, pm_log_ts__startswith=pm_date_f2).values()
+        ss_power_details = PowerMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, pm_log_ts__startswith=pm_date).values()
         return render(request, 'ViewPowerMoniLogs.html', {"msg": ss_power_details})
     else:
         o_id = request.session['o_id']
@@ -824,9 +813,7 @@ def user_power_monitoring(request):
         o_id = request.session['u_oid']
         e_id = request.session['u_id']
         pm_date = request.POST['date_log']
-        pm_date_f1 = datetime.datetime.strptime(pm_date, '%Y-%m-%d')
-        pm_date_f2 = datetime.datetime.strftime(pm_date_f1, '%Y-%#m-%#d')
-        ss_power_details = PowerMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, pm_log_ts__startswith=pm_date_f2).values()
+        ss_power_details = PowerMonitoring.objects.filter(o_id_id=o_id, e_id_id=e_id, pm_log_ts__startswith=pm_date).values()
         return render(request, 'EmpViewPowerMoniLogs.html', {"msg": ss_power_details})
     else:
         return render(request, 'EmpSelectPowerMoniEmp.html')
@@ -1136,7 +1123,7 @@ def org_view_attendance(request):
             e_id = request.POST['e_id']
             m_date = request.POST['date_log']
             m_date = datetime.datetime.strptime(m_date, '%Y-%m-%d')
-            m_date = datetime.datetime.strftime(m_date, '%Y-%#m-%#d')
+            m_date = datetime.datetime.strftime(m_date, '%Y-%m-%d')
             attendance_logs = list(AttendanceLogs.objects.filter(o_id_id=o_id, e_id_id=e_id,a_date=m_date).values_list('a_date','a_ip_address','a_time_zone','a_lat','a_long'))[0]
             logged_in_time = list(AttendanceLogs.objects.filter(o_id_id=o_id, e_id_id=e_id,a_date=m_date, a_status=1).values_list('a_time'))[0][0]
             logged_out_time = list(AttendanceLogs.objects.filter(o_id_id=o_id, e_id_id=e_id,a_date=m_date, a_status=0).values_list('a_time'))[0][0]
@@ -1368,7 +1355,7 @@ def emp_view_notices(request):
 
 def get_work_productivity_details(o_id, e_id, m_date):
         md_date_f1 = datetime.datetime.strptime(m_date, '%Y-%m-%d')
-        md_date_f2 = datetime.datetime.strftime(md_date_f1, '%Y-%#m-%#d')
+        md_date_f2 = datetime.datetime.strftime(md_date_f1, '%Y-%m-%d')
         sum_of_emp_prod = []
 
         wp_ds_pr_details_unclean = list(WorkProductivityDataset.objects.filter(
@@ -1543,11 +1530,201 @@ def get_only_prod_details(oid, eid):
     total_dict = dict(zip(titles, values))
     return prd_total
 
+
+def _format_seconds_hhmmss(total_seconds: int) -> str:
+    try:
+        total_seconds = int(total_seconds)
+    except (TypeError, ValueError):
+        total_seconds = 0
+    total_seconds = max(total_seconds, 0)
+    hours, remainder = divmod(total_seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+
+def _employee_lookup(o_id: int) -> dict:
+    return {
+        emp.id: emp.e_name
+        for emp in Employee.objects.filter(o_id_id=o_id).only('id', 'e_name')
+    }
+
+
+@org_login_required
+def org_monitoring_dashboard(request):
+    o_id = request.session['o_id']
+    employees = Employee.objects.filter(o_id_id=o_id).order_by('e_name')
+    employee_lookup = _employee_lookup(o_id)
+
+    filters = MonitoringFilter.from_request(request, org_id=o_id)
+    logs_qs = filter_monitoring_logs(filters)
+    detail_qs = filter_monitoring_details(filters)
+    screenshots_qs = filter_screenshots(filters)
+    power_qs = filter_power_events(filters)
+    summary = summarize_monitoring(filters)
+
+    LOG_LIMIT = 50
+    SCREENSHOT_LIMIT = 12
+
+    logs_data = list(
+        logs_qs.values("id", "m_log_ts", "m_title", "e_id_id")[:LOG_LIMIT]
+    )
+    for row in logs_data:
+        row["employee_name"] = employee_lookup.get(row["e_id_id"], "Unknown")
+
+    detail_data = list(
+        detail_qs.values(
+            "id", "md_date", "md_title", "md_total_time_seconds", "e_id_id"
+        )[:LOG_LIMIT]
+    )
+    for row in detail_data:
+        row["employee_name"] = employee_lookup.get(row["e_id_id"], "Unknown")
+        row["md_total_time_display"] = _format_seconds_hhmmss(
+            row.get("md_total_time_seconds")
+        )
+
+    screenshots_data = list(
+        screenshots_qs.values("id", "ssm_log_ts", "ssm_img", "e_id_id")[:SCREENSHOT_LIMIT]
+    )
+    for row in screenshots_data:
+        row["employee_name"] = employee_lookup.get(row["e_id_id"], "Unknown")
+
+    power_data = list(
+        power_qs.values("id", "pm_log_ts", "pm_status", "e_id_id")[:LOG_LIMIT]
+    )
+    for row in power_data:
+        row["employee_name"] = employee_lookup.get(row["e_id_id"], "Unknown")
+
+    filter_params = filters.as_query_params()
+    query_string = urlencode(filter_params, doseq=True)
+
+    context = {
+        "employees": employees,
+        "selected_employee_ids": filters.employee_ids,
+        "start_date": filters.start_date.strftime(ISO_DATE_FORMAT) if filters.start_date else "",
+        "end_date": filters.end_date.strftime(ISO_DATE_FORMAT) if filters.end_date else "",
+        "logs": logs_data,
+        "logs_total": summary["logs_count"],
+        "details": detail_data,
+        "details_total": summary["detail_count"],
+        "total_time_display": _format_seconds_hhmmss(summary["total_time_seconds"]),
+        "screenshots": screenshots_data,
+        "screenshots_total": summary["screenshots_count"],
+        "power_events": power_data,
+        "power_total": summary["power_count"],
+        "logs_limit": LOG_LIMIT,
+        "screenshots_limit": SCREENSHOT_LIMIT,
+        "filters_querystring": query_string,
+    }
+    return render(request, 'OrgMonitoringDashboard.html', context)
+
+
+@org_login_required
+def export_monitoring_logs(request):
+    o_id = request.session['o_id']
+    filters = MonitoringFilter.from_request(request, org_id=o_id)
+    qs = filter_monitoring_logs(filters)
+    employee_mapping = _employee_lookup(o_id)
+    header = ["timestamp", "employee_id", "employee_name", "application"]
+    rows = (
+        [
+            item["m_log_ts"],
+            item["e_id_id"],
+            employee_mapping.get(item["e_id_id"], "Unknown"),
+            item["m_title"],
+        ]
+        for item in qs.values("m_log_ts", "e_id_id", "m_title")
+    )
+    filename = f"monitoring-logs-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}.csv"
+    return stream_csv_response(filename, header, rows)
+
+
+@org_login_required
+def export_monitoring_details(request):
+    o_id = request.session['o_id']
+    filters = MonitoringFilter.from_request(request, org_id=o_id)
+    qs = filter_monitoring_details(filters)
+    employee_mapping = _employee_lookup(o_id)
+    header = ["date", "employee_id", "employee_name", "application", "total_seconds", "formatted_duration"]
+    rows = (
+        [
+            item["md_date"],
+            item["e_id_id"],
+            employee_mapping.get(item["e_id_id"], "Unknown"),
+            item["md_title"],
+            item["md_total_time_seconds"],
+            _format_seconds_hhmmss(item["md_total_time_seconds"]),
+        ]
+        for item in qs.values("md_date", "e_id_id", "md_title", "md_total_time_seconds")
+    )
+    filename = f"monitoring-detail-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}.csv"
+    return stream_csv_response(filename, header, rows)
+
+
+@org_login_required
+def export_monitoring_power(request):
+    o_id = request.session['o_id']
+    filters = MonitoringFilter.from_request(request, org_id=o_id)
+    qs = filter_power_events(filters)
+    employee_mapping = _employee_lookup(o_id)
+    header = ["timestamp", "employee_id", "employee_name", "status"]
+    rows = (
+        [
+            item["pm_log_ts"],
+            item["e_id_id"],
+            employee_mapping.get(item["e_id_id"], "Unknown"),
+            item["pm_status"],
+        ]
+        for item in qs.values("pm_log_ts", "e_id_id", "pm_status")
+    )
+    filename = f"monitoring-power-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}.csv"
+    return stream_csv_response(filename, header, rows)
+
+
+@org_login_required
+def export_monitoring_screenshots(request):
+    o_id = request.session['o_id']
+    filters = MonitoringFilter.from_request(request, org_id=o_id)
+    qs = filter_screenshots(filters)
+    employee_mapping = _employee_lookup(o_id)
+    screenshots = list(qs.values("ssm_log_ts", "ssm_img", "e_id_id"))
+    filename = f"monitoring-screenshots-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}.zip"
+    return screenshot_zip_response(filename, screenshots, employee_mapping)
+
+
+@org_login_required
+def export_monitoring_report(request):
+    o_id = request.session['o_id']
+    filters = MonitoringFilter.from_request(request, org_id=o_id)
+    employee_mapping = _employee_lookup(o_id)
+
+    logs_preview = list(filter_monitoring_logs(filters).values("m_log_ts", "m_title", "e_id_id")[:30])
+    detail_preview = list(
+        filter_monitoring_details(filters).values("md_date", "md_title", "md_total_time_seconds", "e_id_id")[:30]
+    )
+    power_preview = list(filter_power_events(filters).values("pm_log_ts", "pm_status", "e_id_id")[:30])
+    summary = summarize_monitoring(filters)
+
+    filename = f"monitoring-report-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}.pdf"
+    return pdf_report_response(
+        filename,
+        filters,
+        summary,
+        logs_preview,
+        detail_preview,
+        power_preview,
+        employee_mapping,
+    )
+
 @org_login_required
 def get_emp_logged_in_count_today(request):
     o_id = request.session['o_id']
     total_emps = Employee.objects.filter(o_id_id=o_id).count()
-    logged_in_count = AttendanceLogs.objects.filter(o_id=o_id, a_date=datetime.datetime.today().strftime('%Y-%#m-%#d'), a_status=1).count()
+    today_str = datetime.datetime.today().strftime('%Y-%m-%d')
+    logged_in_count = AttendanceLogs.objects.filter(
+        o_id_id=o_id,
+        a_date=today_str,
+        a_status="1"
+    ).count()
     return JsonResponse({'total_emps':total_emps, 'logged_in_count':logged_in_count})
 
 @csrf_exempt
@@ -1561,3 +1738,16 @@ def logout(request):
         except:
             messages.error(request, "Some error was occurred in logout!")
             return HttpResponseRedirect('/')
+
+@user_login_required
+def user_profile(request):
+    if request.method == 'GET':
+        o_id = request.session['u_oid']
+        e_id = request.session['u_id']
+        emp_details = Employee.objects.filter(o_id_id=o_id, id=e_id).first()
+        count_no_of_total_tasks = Task.objects.filter(o_id_id=o_id, e_id_id=e_id).count()
+        count_no_of_completed_tasks = Task.objects.filter(o_id_id=o_id, e_id_id=e_id, t_status="completed").count()
+        count_no_of_pending_tasks = count_no_of_total_tasks - count_no_of_completed_tasks
+        pel_details = Project_Employee_Linker.objects.filter(o_id_id=o_id, e_id_id=e_id).values_list('p_id_id', flat=True)
+        project_details = Project.objects.filter(id__in=pel_details).values()
+        return render(request, 'EmpProfile.html', {"msg": emp_details, "msg1": count_no_of_total_tasks, "msg2": count_no_of_completed_tasks, "msg3": count_no_of_pending_tasks, "msg4": project_details})

@@ -1,0 +1,261 @@
+{% extends 'OrgDashboard.html' %}
+{% load static %}
+
+{% block head %}
+<style>
+    .summary-card {
+        min-height: 120px;
+    }
+    .summary-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+    .screenshot-thumb {
+        max-width: 100%;
+        border-radius: .5rem;
+        box-shadow: 0 0.5rem 1rem rgba(140, 152, 164, 0.25);
+        transition: transform .2s ease;
+    }
+    .screenshot-thumb:hover {
+        transform: scale(1.02);
+    }
+    .table-responsive {
+        max-height: 420px;
+        overflow-y: auto;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-light shadow-sm">
+            <div class="card-header">
+                <h2 class="h5 mb-0">Monitoring Overview</h2>
+            </div>
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Start date</label>
+                        <input type="date" class="form-control" name="start_date" value="{{ start_date }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">End date</label>
+                        <input type="date" class="form-control" name="end_date" value="{{ end_date }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Employees</label>
+                        <select class="form-control" name="employee_id" multiple>
+                            {% for employee in employees %}
+                                <option value="{{ employee.id }}" {% if employee.id in selected_employee_ids %}selected{% endif %}>
+                                    {{ employee.e_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Hold Ctrl/Cmd to select multiple employees.</small>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">Apply filters</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-light shadow-sm summary-card">
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted">App switches</h6>
+                <div class="summary-value">{{ logs_total }}</div>
+                <small class="text-muted">Showing {{ logs|length }} recent entries</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-light shadow-sm summary-card">
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted">Tracked time</h6>
+                <div class="summary-value">{{ total_time_display }}</div>
+                <small class="text-muted">{{ details_total }} detail entries</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-light shadow-sm summary-card">
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted">Screenshots</h6>
+                <div class="summary-value">{{ screenshots_total }}</div>
+                <small class="text-muted">Showing {{ screenshots|length }} latest</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-light shadow-sm summary-card">
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted">Power events</h6>
+                <div class="summary-value">{{ power_total }}</div>
+                <small class="text-muted">Showing {{ power_events|length }} recent</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-lg-6 mb-4">
+        <div class="card border-light shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0">App usage</h3>
+                <div>
+                    <a class="btn btn-sm btn-outline-primary" href="/exports/monitoring/logs?{{ filters_querystring }}">Download CSV</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/api/monitoring/logs/?{{ filters_querystring }}">API</a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Employee</th>
+                            <th>Application / Window</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if logs %}
+                            {% for row in logs %}
+                                <tr>
+                                    <td>{{ row.m_log_ts }}</td>
+                                    <td>{{ row.employee_name }}</td>
+                                    <td>{{ row.m_title }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">No activity logged for the selected filters.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card border-light shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0">Detailed time</h3>
+                <div>
+                    <a class="btn btn-sm btn-outline-primary" href="/exports/monitoring/detail?{{ filters_querystring }}">Download CSV</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/api/monitoring/detail/?{{ filters_querystring }}">API</a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Employee</th>
+                            <th>Application</th>
+                            <th>Time spent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if details %}
+                            {% for row in details %}
+                                <tr>
+                                    <td>{{ row.md_date }}</td>
+                                    <td>{{ row.employee_name }}</td>
+                                    <td>{{ row.md_title }}</td>
+                                    <td>{{ row.md_total_time_display }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No detailed monitoring entries.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12 mb-4">
+        <div class="card border-light shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0">Latest screenshots</h3>
+                <div>
+                    <a class="btn btn-sm btn-outline-primary" href="/exports/monitoring/screenshots?{{ filters_querystring }}">Download ZIP</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/api/monitoring/screenshots/?{{ filters_querystring }}">API</a>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if screenshots %}
+                    <div class="row">
+                        {% for shot in screenshots %}
+                            <div class="col-md-3 col-sm-6 mb-4 text-center">
+                                <div class="mb-2">
+                                    <img src="{{ shot.ssm_img }}" alt="Screenshot {{ forloop.counter }}" class="screenshot-thumb">
+                                </div>
+                                <div class="small text-muted">{{ shot.ssm_log_ts }}</div>
+                                <div class="small">{{ shot.employee_name }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0 text-center">No screenshots captured for the selected filters.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card border-light shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0">Power events</h3>
+                <div>
+                    <a class="btn btn-sm btn-outline-primary" href="/exports/monitoring/power?{{ filters_querystring }}">Download CSV</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/api/monitoring/power/?{{ filters_querystring }}">API</a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Employee</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if power_events %}
+                            {% for event in power_events %}
+                                <tr>
+                                    <td>{{ event.pm_log_ts }}</td>
+                                    <td>{{ event.employee_name }}</td>
+                                    <td>{{ event.pm_status }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">No power events recorded.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12 text-end">
+        <a class="btn btn-success" href="/exports/monitoring/report?{{ filters_querystring }}">Generate PDF report</a>
+    </div>
+</div>
+{% endblock %}
+

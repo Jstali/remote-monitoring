@@ -15,6 +15,7 @@ Including another URLconf
 """
 from django.urls import path, include
 import app.views as av
+import app.api as api
 
 
 urlpatterns = [
@@ -33,6 +34,7 @@ urlpatterns = [
     path('org_report_problems',av.report_org),
     path('user_report_problems', av.report_emp),
     path('create-emp',av.add_emp),
+    path('org-monitoring-dashboard', av.org_monitoring_dashboard, name="org-monitoring-dashboard"),
     path('read-emp',av.read_emp),
     path('create-board',av.create_board),
     path('read-boards', av.read_boards),
@@ -104,6 +106,18 @@ urlpatterns = [
     path('org-view-attendance', av.org_view_attendance),
     path('user-view-attendance', av.user_view_attendance),
     path('get_emp_logged_in_count_today', av.get_emp_logged_in_count_today),
+    path('exports/monitoring/logs', av.export_monitoring_logs, name="export-monitoring-logs"),
+    path('exports/monitoring/detail', av.export_monitoring_details, name="export-monitoring-detail"),
+    path('exports/monitoring/power', av.export_monitoring_power, name="export-monitoring-power"),
+    path('exports/monitoring/screenshots', av.export_monitoring_screenshots, name="export-monitoring-screenshots"),
+    path('exports/monitoring/report', av.export_monitoring_report, name="export-monitoring-report"),
+
+    # API endpoints
+    path('api/monitoring/logs/', api.MonitoringLogsApiView.as_view(), name="api-monitoring-logs"),
+    path('api/monitoring/detail/', api.MonitoringDetailApiView.as_view(), name="api-monitoring-detail"),
+    path('api/monitoring/screenshots/', api.MonitoringScreenshotsApiView.as_view(), name="api-monitoring-screenshots"),
+    path('api/monitoring/power/', api.MonitoringPowerApiView.as_view(), name="api-monitoring-power"),
+    path('api/monitoring/summary/', api.MonitoringSummaryApiView.as_view(), name="api-monitoring-summary"),
 
 
 ]

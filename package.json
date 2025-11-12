@@ -1,0 +1,32 @@
+{
+  "name": "myremotedesk",
+  "version": "1.0.0",
+  "description": "MyRemoteDesk monitoring desktop application",
+  "author": "Stalin J",
+  "main": "MyRemoteDeskDesktopApp/main.js",
+  "build": {
+    "appId": "com.stalin.myremotedesk",
+    "productName": "MyRemoteDesk",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/venv/**/*",
+      "!**/node_modules/.cache",
+      "!**/*.log"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": "dir"
+    }
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}

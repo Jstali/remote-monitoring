@@ -1,4 +1,5 @@
 const { app, BrowserWindow } = require('electron')
+const { exec } = require('child_process')
 const path = require('path')
 const url = require('url')
 
@@ -39,7 +40,14 @@ function createWindow () {
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
-app.on('ready', createWindow)
+app.on('ready', () => {
+  exec(`osascript -e 'tell application "System Events" to display dialog "Electron Automation Permission Test"'`, (error) => {
+    if (error) {
+      console.error('AppleScript error:', error)
+    }
+  })
+  createWindow()
+})
 
 // Quit when all windows are closed.
 app.on('window-all-closed', function () {

@@ -1,0 +1,434 @@
+[2025-11-11T23:16:52.804341] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:16:52.809539] [destroyApp.py] destroyApp.py connected to PostgreSQL
+[2025-11-11T23:16:52.811329] [moni.py] Activity summary buckets=['meet.google.com', 'github.com', '', 'SS IMPLEMENTATION MINI PROJECT.docx - Word', 'Save As', 'Downloads', 'MySQL Workbench', 'leetcode.com', 'localhost:8000', 'web.whatsapp.com', 'MyRemoteDesk', 'Desktop', 'Compressing...', 'Open', 'Unknown', 'System Settings - Accessibility', 'Electron - my-remote-desk', 'firefox -', 'ChatGPT Atlas -', 'Cursor -', 'MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams', 'MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams', 'MyRemoteDesk - myremotedesk', 'firefox', 'firefox - Intelligent Employee Monitoring', 'ChatGPT Atlas', 'pgAdmin 4 - pgAdmin 4', 'Notes - Notes – 109 notes', 'Notes', 'Finder', 'System Settings', 'System Settings -', 'System Settings - Privacy & Security', 'System Settings - Screen & System Audio Recording', 'System Settings - Displays', 'System Settings - Keyboard', 'Electron', 'Electron - Electron', 'Cursor', 'Notes -', 'firefox - (91) YouTube', 'Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform'] durations=[316, 1, 90, 74, 12, 3, 28, 1, 31, 1, 3, 31, 16, 9, 17, 5, 40, 862, 798, 4126, 3, 9, 1, 4, 2, 2, 92, 45, 2, 1, 15, 25, 16, 42, 26, 5, 4, 5, 34, 1, 11, 46]
+[2025-11-11T23:16:53.144669] [destroyApp.py] MonitoringDetails insert rows=1 title=meet.google.com
+[2025-11-11T23:16:53.147004] [destroyApp.py] MonitoringDetails insert rows=1 title=github.com
+[2025-11-11T23:16:53.147913] [destroyApp.py] MonitoringDetails insert rows=1 title=
+[2025-11-11T23:16:53.148635] [destroyApp.py] MonitoringDetails insert rows=1 title=SS IMPLEMENTATION MINI PROJECT.docx - Word
+[2025-11-11T23:16:53.149406] [destroyApp.py] MonitoringDetails insert rows=1 title=Save As
+[2025-11-11T23:16:53.149944] [destroyApp.py] MonitoringDetails insert rows=1 title=Downloads
+[2025-11-11T23:16:53.151163] [destroyApp.py] MonitoringDetails insert rows=1 title=MySQL Workbench
+[2025-11-11T23:16:53.151629] [destroyApp.py] MonitoringDetails insert rows=1 title=leetcode.com
+[2025-11-11T23:16:53.152240] [destroyApp.py] MonitoringDetails insert rows=1 title=localhost:8000
+[2025-11-11T23:16:53.152630] [destroyApp.py] MonitoringDetails insert rows=1 title=web.whatsapp.com
+[2025-11-11T23:16:53.153062] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk
+[2025-11-11T23:16:53.155988] [destroyApp.py] MonitoringDetails insert rows=1 title=Desktop
+[2025-11-11T23:16:53.156618] [destroyApp.py] MonitoringDetails insert rows=1 title=Compressing...
+[2025-11-11T23:16:53.156909] [destroyApp.py] MonitoringDetails insert rows=1 title=Open
+[2025-11-11T23:16:53.157465] [destroyApp.py] MonitoringDetails insert rows=1 title=Unknown
+[2025-11-11T23:16:53.160855] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Accessibility
+[2025-11-11T23:16:53.161407] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - my-remote-desk
+[2025-11-11T23:16:53.162336] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox -
+[2025-11-11T23:16:53.163087] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas -
+[2025-11-11T23:16:53.163855] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor -
+[2025-11-11T23:16:53.164263] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams
+[2025-11-11T23:16:53.164745] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams
+[2025-11-11T23:16:53.165068] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk - myremotedesk
+[2025-11-11T23:16:53.165314] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox
+[2025-11-11T23:16:53.165980] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - Intelligent Employee Monitoring
+[2025-11-11T23:16:53.166193] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas
+[2025-11-11T23:16:53.166445] [destroyApp.py] MonitoringDetails insert rows=1 title=pgAdmin 4 - pgAdmin 4
+[2025-11-11T23:16:53.166832] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes - Notes – 109 notes
+[2025-11-11T23:16:53.167656] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes
+[2025-11-11T23:16:53.167915] [destroyApp.py] MonitoringDetails insert rows=1 title=Finder
+[2025-11-11T23:16:53.168160] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings
+[2025-11-11T23:16:53.168739] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings -
+[2025-11-11T23:16:53.169538] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Privacy & Security
+[2025-11-11T23:16:53.170119] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Screen & System Audio Recording
+[2025-11-11T23:16:53.170610] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Displays
+[2025-11-11T23:16:53.171162] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Keyboard
+[2025-11-11T23:16:53.171462] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron
+[2025-11-11T23:16:53.171754] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - Electron
+[2025-11-11T23:16:53.172475] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor
+[2025-11-11T23:16:53.172737] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes -
+[2025-11-11T23:16:53.173042] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - (91) YouTube
+[2025-11-11T23:16:53.173293] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform
+[2025-11-11T17:49:50.528Z] Loaded session for employee Amio viz (6), org 1
+[2025-11-11T17:49:50.540Z] Connected to PostgreSQL Server!
+[2025-11-11T17:49:55.947Z] Monitoring flag value 1
+[2025-11-11T17:49:55.947Z] Monitoring started
+[2025-11-11T17:49:55.947Z] powerMonitor available=true
+[2025-11-11T17:49:55.958Z] Scheduling initial async screenshot loop
+[2025-11-11T17:49:55.958Z] Async loop scheduled for screenshots
+[2025-11-11T17:49:55.958Z] fullscreenScreenshot invoked
+[2025-11-11T23:19:56.213855] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T17:49:58.631Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T17:49:58.743Z] Attendance start recorded rows=1
+[2025-11-11T23:20:01.884245] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:20:02.119996] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:20:42.739574] [moni.py] Active window changed from Cursor - to firefox -
+[2025-11-11T23:20:42.744624] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:20:55.883950] [moni.py] Active window changed from firefox - to Cursor -
+[2025-11-11T23:20:55.890561] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:24:11.335207] [moni.py] Active window changed from Cursor - to System Settings
+[2025-11-11T23:24:14.108820] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:24:16.932621] [moni.py] Active window changed from System Settings to System Settings -
+[2025-11-11T23:24:18.200308] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:24:19.671402] [moni.py] Active window changed from System Settings - to System Settings - Privacy & Security
+[2025-11-11T23:24:19.682359] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:24:23.878016] [moni.py] Active window changed from System Settings - Privacy & Security to System Settings - Automation
+[2025-11-11T23:24:23.883668] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:24:37.027329] [moni.py] Active window changed from System Settings - Automation to Cursor -
+[2025-11-11T23:24:37.618594] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:29:05.037532] [moni.py] Active window changed from Cursor - to Cursor
+[2025-11-11T23:29:06.702910] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:30:11.035015] [moni.py] Active window changed from Cursor to Cursor -
+[2025-11-11T23:30:13.634523] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:30:30.358712] [moni.py] Active window changed from Cursor - to System Settings - Automation
+[2025-11-11T23:30:31.732613] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:30:33.389934] [moni.py] Active window changed from System Settings - Automation to Cursor -
+[2025-11-11T23:30:33.464276] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:30:34.876102] [moni.py] Active window changed from Cursor - to firefox -
+[2025-11-11T23:30:34.882902] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:30:42.207108] [moni.py] Active window changed from firefox - to Cursor -
+[2025-11-11T23:30:42.876809] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:30:44.931876] [moni.py] Active window changed from Cursor - to ChatGPT Atlas -
+[2025-11-11T23:30:45.014041] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:31:06.334871] [moni.py] Active window changed from ChatGPT Atlas - to firefox -
+[2025-11-11T23:31:06.397150] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:31:07.908442] [moni.py] Active window changed from firefox - to Cursor -
+[2025-11-11T23:31:07.911339] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:31:38.554884] [moni.py] Active window changed from Cursor - to Electron - my-remote-desk
+[2025-11-11T23:31:39.456597] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:31:41.853837] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:31:41.860194] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:35:09.087458] [moni.py] Active window changed from Cursor - to Electron - my-remote-desk
+[2025-11-11T18:05:09.976Z] Monitoring stop requested
+[2025-11-11T18:05:09.927Z] Monitoring flag value 0
+[2025-11-11T18:05:10.499Z] PythonShell closed (code=undefined, signal=undefined)
+[2025-11-11T18:05:10.499Z] Python shell ended cleanly
+[2025-11-11T23:35:11.882969] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:35:11.910271] [destroyApp.py] destroyApp.py connected to PostgreSQL
+[2025-11-11T23:35:11.911631] [moni.py] No existing activities.json data
+[2025-11-11T18:05:11.973Z] Logout attendance IP lookup response | [object Object]
+[2025-11-11T18:05:12.182Z] Destroy python shell ended cleanly
+[2025-11-11T18:05:12.208Z] Attendance stop recorded rows=1
+[2025-11-11T18:05:39.550Z] Monitoring flag value 1
+[2025-11-11T18:05:39.552Z] Monitoring started
+[2025-11-11T18:05:39.552Z] powerMonitor available=true
+[2025-11-11T18:05:39.561Z] fullscreenScreenshot invoked
+[2025-11-11T18:05:39.561Z] Async loop scheduled for screenshots
+[2025-11-11T18:05:39.561Z] Scheduling initial async screenshot loop
+[2025-11-11T23:35:39.857656] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T18:05:40.051Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:05:40.271Z] Attendance start recorded rows=1
+[2025-11-11T18:05:41.248Z] Monitoring flag value 0
+[2025-11-11T18:05:41.248Z] Monitoring stop requested
+[2025-11-11T18:05:41.262Z] PythonShell closed (code=undefined, signal=undefined)
+[2025-11-11T18:05:41.262Z] Python shell ended cleanly
+[2025-11-11T23:35:41.310721] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:35:41.317260] [destroyApp.py] destroyApp.py connected to PostgreSQL
+[2025-11-11T23:35:41.318463] [moni.py] Activity summary buckets=['meet.google.com', 'github.com', '', 'SS IMPLEMENTATION MINI PROJECT.docx - Word', 'Save As', 'Downloads', 'MySQL Workbench', 'leetcode.com', 'localhost:8000', 'web.whatsapp.com', 'MyRemoteDesk', 'Desktop', 'Compressing...', 'Open', 'Unknown', 'System Settings - Accessibility', 'Electron - my-remote-desk', 'firefox -', 'ChatGPT Atlas -', 'Cursor -', 'MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams', 'MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams', 'MyRemoteDesk - myremotedesk', 'firefox', 'firefox - Intelligent Employee Monitoring', 'ChatGPT Atlas', 'pgAdmin 4 - pgAdmin 4', 'Notes - Notes – 109 notes', 'Notes', 'Finder', 'System Settings', 'System Settings -', 'System Settings - Privacy & Security', 'System Settings - Screen & System Audio Recording', 'System Settings - Displays', 'System Settings - Keyboard', 'Electron', 'Electron - Electron', 'Cursor', 'Notes -', 'firefox - (91) YouTube', 'Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform', 'System Settings - Automation'] durations=[316, 1, 90, 74, 12, 3, 28, 1, 31, 1, 3, 31, 16, 9, 17, 5, 72, 897, 829, 5012, 3, 9, 1, 4, 2, 2, 92, 61, 3, 1, 18, 26, 20, 42, 26, 5, 4, 5, 101, 11, 11, 46, 14]
+[2025-11-11T23:35:41.328314] [destroyApp.py] MonitoringDetails insert rows=1 title=meet.google.com
+[2025-11-11T23:35:41.328773] [destroyApp.py] MonitoringDetails insert rows=1 title=github.com
+[2025-11-11T23:35:41.329095] [destroyApp.py] MonitoringDetails insert rows=1 title=
+[2025-11-11T23:35:41.329406] [destroyApp.py] MonitoringDetails insert rows=1 title=SS IMPLEMENTATION MINI PROJECT.docx - Word
+[2025-11-11T23:35:41.329696] [destroyApp.py] MonitoringDetails insert rows=1 title=Save As
+[2025-11-11T23:35:41.330357] [destroyApp.py] MonitoringDetails insert rows=1 title=Downloads
+[2025-11-11T23:35:41.330615] [destroyApp.py] MonitoringDetails insert rows=1 title=MySQL Workbench
+[2025-11-11T23:35:41.330857] [destroyApp.py] MonitoringDetails insert rows=1 title=leetcode.com
+[2025-11-11T23:35:41.331090] [destroyApp.py] MonitoringDetails insert rows=1 title=localhost:8000
+[2025-11-11T23:35:41.331335] [destroyApp.py] MonitoringDetails insert rows=1 title=web.whatsapp.com
+[2025-11-11T23:35:41.331714] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk
+[2025-11-11T23:35:41.331982] [destroyApp.py] MonitoringDetails insert rows=1 title=Desktop
+[2025-11-11T23:35:41.332679] [destroyApp.py] MonitoringDetails insert rows=1 title=Compressing...
+[2025-11-11T23:35:41.332919] [destroyApp.py] MonitoringDetails insert rows=1 title=Open
+[2025-11-11T23:35:41.333139] [destroyApp.py] MonitoringDetails insert rows=1 title=Unknown
+[2025-11-11T23:35:41.333365] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Accessibility
+[2025-11-11T23:35:41.333600] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - my-remote-desk
+[2025-11-11T23:35:41.334117] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox -
+[2025-11-11T23:35:41.334442] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas -
+[2025-11-11T23:35:41.334708] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor -
+[2025-11-11T23:35:41.335177] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams
+[2025-11-11T23:35:41.335856] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams
+[2025-11-11T23:35:41.336343] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk - myremotedesk
+[2025-11-11T23:35:41.343935] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox
+[2025-11-11T23:35:41.344494] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - Intelligent Employee Monitoring
+[2025-11-11T23:35:41.345357] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas
+[2025-11-11T23:35:41.345696] [destroyApp.py] MonitoringDetails insert rows=1 title=pgAdmin 4 - pgAdmin 4
+[2025-11-11T23:35:41.345930] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes - Notes – 109 notes
+[2025-11-11T23:35:41.346189] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes
+[2025-11-11T23:35:41.346442] [destroyApp.py] MonitoringDetails insert rows=1 title=Finder
+[2025-11-11T23:35:41.346812] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings
+[2025-11-11T23:35:41.347101] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings -
+[2025-11-11T23:35:41.347345] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Privacy & Security
+[2025-11-11T23:35:41.347559] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Screen & System Audio Recording
+[2025-11-11T23:35:41.347811] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Displays
+[2025-11-11T23:35:41.348153] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Keyboard
+[2025-11-11T23:35:41.348368] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron
+[2025-11-11T23:35:41.348607] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - Electron
+[2025-11-11T23:35:41.348821] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor
+[2025-11-11T23:35:41.349041] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes -
+[2025-11-11T23:35:41.349238] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - (91) YouTube
+[2025-11-11T23:35:41.349461] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform
+[2025-11-11T23:35:41.349765] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Automation
+[2025-11-11T18:05:41.355Z] Destroy python shell ended cleanly
+[2025-11-11T18:05:41.703Z] Logout attendance IP lookup response | [object Object]
+[2025-11-11T18:05:41.706Z] Attendance stop recorded rows=1
+[2025-11-11T18:05:44.249Z] Monitoring flag value 1
+[2025-11-11T18:05:44.249Z] powerMonitor available=true
+[2025-11-11T18:05:44.249Z] Monitoring started
+[2025-11-11T18:05:44.251Z] Async loop scheduled for screenshots
+[2025-11-11T18:05:44.251Z] Scheduling initial async screenshot loop
+[2025-11-11T18:05:44.251Z] fullscreenScreenshot invoked
+[2025-11-11T23:35:44.342661] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T18:05:44.698Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:05:44.701Z] Attendance start recorded rows=1
+[2025-11-11T23:35:46.156205] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:35:46.170682] [moni.py] monitoring row inserted count=1
+[2025-11-11T18:07:45.250Z] Loaded session for employee Amio viz (6), org 1
+[2025-11-11T18:07:45.429Z] Connected to PostgreSQL Server!
+[2025-11-11T18:07:48.700Z] Monitoring flag value 1
+[2025-11-11T18:07:48.701Z] Monitoring started
+[2025-11-11T18:07:48.701Z] powerMonitor available=true
+[2025-11-11T18:07:48.716Z] Scheduling initial async screenshot loop
+[2025-11-11T18:07:48.717Z] Async loop scheduled for screenshots
+[2025-11-11T18:07:48.717Z] fullscreenScreenshot invoked
+[2025-11-11T23:37:48.995098] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T18:07:50.552Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:07:50.705Z] Attendance start recorded rows=1
+[2025-11-11T23:37:50.954780] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:37:50.976478] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:39:09.221576] [moni.py] Active window changed from Cursor - to Electron - my-remote-desk
+[2025-11-11T23:39:09.377333] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:39:10.893824] [moni.py] Active window changed from Electron - my-remote-desk to System Settings - Automation
+[2025-11-11T23:39:10.905912] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:39:13.586382] [moni.py] Active window changed from System Settings - Automation to System Settings - Keyboard
+[2025-11-11T23:39:13.589948] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:39:19.322921] [moni.py] Active window changed from System Settings - Keyboard to Cursor -
+[2025-11-11T23:39:19.815346] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:39:29.894728] [moni.py] Active window changed from Cursor - to System Settings - Keyboard
+[2025-11-11T23:39:29.943777] [moni.py] monitoring row inserted count=1
+[2025-11-11T18:09:30.641Z] Monitoring stop requested
+[2025-11-11T18:09:30.633Z] Monitoring flag value 0
+[2025-11-11T18:09:30.727Z] PythonShell closed (code=undefined, signal=undefined)
+[2025-11-11T18:09:30.728Z] Python shell ended cleanly
+[2025-11-11T23:39:30.933200] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:39:30.937142] [destroyApp.py] destroyApp.py connected to PostgreSQL
+[2025-11-11T23:39:30.940152] [moni.py] Activity summary buckets=['meet.google.com', 'github.com', '', 'SS IMPLEMENTATION MINI PROJECT.docx - Word', 'Save As', 'Downloads', 'MySQL Workbench', 'leetcode.com', 'localhost:8000', 'web.whatsapp.com', 'MyRemoteDesk', 'Desktop', 'Compressing...', 'Open', 'Unknown', 'System Settings - Accessibility', 'Electron - my-remote-desk', 'firefox -', 'ChatGPT Atlas -', 'Cursor -', 'MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams', 'MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams', 'MyRemoteDesk - myremotedesk', 'firefox', 'firefox - Intelligent Employee Monitoring', 'ChatGPT Atlas', 'pgAdmin 4 - pgAdmin 4', 'Notes - Notes – 109 notes', 'Notes', 'Finder', 'System Settings', 'System Settings -', 'System Settings - Privacy & Security', 'System Settings - Screen & System Audio Recording', 'System Settings - Displays', 'System Settings - Keyboard', 'Electron', 'Electron - Electron', 'Cursor', 'Notes -', 'firefox - (91) YouTube', 'Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform', 'System Settings - Automation'] durations=[316, 1, 90, 74, 12, 3, 28, 1, 31, 1, 3, 31, 16, 9, 17, 5, 88, 897, 829, 5163, 3, 9, 1, 4, 2, 2, 92, 63, 3, 1, 18, 26, 20, 42, 26, 11, 4, 5, 101, 16, 11, 46, 39]
+[2025-11-11T23:39:30.954432] [destroyApp.py] MonitoringDetails insert rows=1 title=meet.google.com
+[2025-11-11T23:39:30.955043] [destroyApp.py] MonitoringDetails insert rows=1 title=github.com
+[2025-11-11T23:39:30.965001] [destroyApp.py] MonitoringDetails insert rows=1 title=
+[2025-11-11T23:39:30.965865] [destroyApp.py] MonitoringDetails insert rows=1 title=SS IMPLEMENTATION MINI PROJECT.docx - Word
+[2025-11-11T23:39:30.966326] [destroyApp.py] MonitoringDetails insert rows=1 title=Save As
+[2025-11-11T23:39:31.005410] [destroyApp.py] MonitoringDetails insert rows=1 title=Downloads
+[2025-11-11T23:39:31.006526] [destroyApp.py] MonitoringDetails insert rows=1 title=MySQL Workbench
+[2025-11-11T23:39:31.007401] [destroyApp.py] MonitoringDetails insert rows=1 title=leetcode.com
+[2025-11-11T23:39:31.022075] [destroyApp.py] MonitoringDetails insert rows=1 title=localhost:8000
+[2025-11-11T23:39:31.024450] [destroyApp.py] MonitoringDetails insert rows=1 title=web.whatsapp.com
+[2025-11-11T23:39:31.026608] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk
+[2025-11-11T23:39:31.026983] [destroyApp.py] MonitoringDetails insert rows=1 title=Desktop
+[2025-11-11T23:39:31.027287] [destroyApp.py] MonitoringDetails insert rows=1 title=Compressing...
+[2025-11-11T23:39:31.027558] [destroyApp.py] MonitoringDetails insert rows=1 title=Open
+[2025-11-11T23:39:31.027880] [destroyApp.py] MonitoringDetails insert rows=1 title=Unknown
+[2025-11-11T23:39:31.028117] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Accessibility
+[2025-11-11T23:39:31.028334] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - my-remote-desk
+[2025-11-11T23:39:31.028623] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox -
+[2025-11-11T23:39:31.028846] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas -
+[2025-11-11T23:39:31.029040] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor -
+[2025-11-11T23:39:31.029259] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams
+[2025-11-11T23:39:31.029616] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams
+[2025-11-11T23:39:31.030046] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk - myremotedesk
+[2025-11-11T23:39:31.030392] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox
+[2025-11-11T23:39:31.030782] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - Intelligent Employee Monitoring
+[2025-11-11T23:39:31.031149] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas
+[2025-11-11T23:39:31.045661] [destroyApp.py] MonitoringDetails insert rows=1 title=pgAdmin 4 - pgAdmin 4
+[2025-11-11T23:39:31.046641] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes - Notes – 109 notes
+[2025-11-11T23:39:31.047441] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes
+[2025-11-11T23:39:31.048041] [destroyApp.py] MonitoringDetails insert rows=1 title=Finder
+[2025-11-11T23:39:31.048767] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings
+[2025-11-11T23:39:31.049829] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings -
+[2025-11-11T23:39:31.050446] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Privacy & Security
+[2025-11-11T23:39:31.050746] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Screen & System Audio Recording
+[2025-11-11T23:39:31.051086] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Displays
+[2025-11-11T23:39:31.051406] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Keyboard
+[2025-11-11T23:39:31.051875] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron
+[2025-11-11T23:39:31.052310] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - Electron
+[2025-11-11T23:39:31.052668] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor
+[2025-11-11T23:39:31.052980] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes -
+[2025-11-11T23:39:31.053252] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - (91) YouTube
+[2025-11-11T23:39:31.053574] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform
+[2025-11-11T23:39:31.053911] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Automation
+[2025-11-11T18:09:31.064Z] Destroy python shell ended cleanly
+[2025-11-11T18:09:31.739Z] Logout attendance IP lookup response | [object Object]
+[2025-11-11T18:09:31.753Z] Attendance stop recorded rows=1
+[2025-11-11T18:09:53.384Z] Monitoring flag value 1
+[2025-11-11T18:09:53.385Z] Monitoring started
+[2025-11-11T18:09:53.385Z] powerMonitor available=true
+[2025-11-11T18:09:53.393Z] Scheduling initial async screenshot loop
+[2025-11-11T18:09:53.393Z] fullscreenScreenshot invoked
+[2025-11-11T18:09:53.393Z] Async loop scheduled for screenshots
+[2025-11-11T23:39:53.650735] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T18:09:53.951Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:09:53.971Z] Attendance start recorded rows=1
+[2025-11-11T23:39:56.669673] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:39:56.680670] [moni.py] monitoring row inserted count=1
+[2025-11-11T18:12:16.167Z] Loaded session for employee Amio viz (6), org 1
+[2025-11-11T18:12:16.187Z] Connected to PostgreSQL Server!
+[2025-11-11T18:12:20.238Z] Monitoring flag value 1
+[2025-11-11T18:12:20.239Z] Monitoring started
+[2025-11-11T18:12:20.253Z] fullscreenScreenshot invoked
+[2025-11-11T18:12:20.239Z] powerMonitor available=true
+[2025-11-11T18:12:20.253Z] Async loop scheduled for screenshots
+[2025-11-11T18:12:20.253Z] Scheduling initial async screenshot loop
+[2025-11-11T23:42:20.462107] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:42:22.436101] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:42:22.584596] [moni.py] monitoring row inserted count=1
+[2025-11-11T18:12:23.024Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:12:23.049Z] Attendance start recorded rows=1
+[2025-11-11T18:15:05.131Z] Loaded session for employee Amio viz (6), org 1
+[2025-11-11T18:15:05.147Z] Connected to PostgreSQL Server!
+[2025-11-11T18:15:07.585Z] Monitoring flag value 1
+[2025-11-11T18:15:07.585Z] Monitoring started
+[2025-11-11T18:15:07.585Z] powerMonitor available=true
+[2025-11-11T18:15:07.597Z] Async loop scheduled for screenshots
+[2025-11-11T18:15:07.597Z] Scheduling initial async screenshot loop
+[2025-11-11T18:15:07.597Z] fullscreenScreenshot invoked
+[2025-11-11T23:45:07.859138] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T18:15:09.506Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:15:09.570Z] Attendance start recorded rows=1
+[2025-11-11T23:45:09.672245] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:45:09.712781] [moni.py] monitoring row inserted count=1
+[2025-11-11T18:15:42.810Z] Monitoring flag value 0
+[2025-11-11T18:15:42.815Z] Monitoring stop requested
+[2025-11-11T18:15:42.945Z] PythonShell closed (code=undefined, signal=undefined)
+[2025-11-11T18:15:42.945Z] Python shell ended cleanly
+[2025-11-11T23:45:43.505304] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:45:43.521214] [destroyApp.py] destroyApp.py connected to PostgreSQL
+[2025-11-11T18:15:43.532Z] Logout attendance IP lookup response | [object Object]
+[2025-11-11T23:45:43.549040] [moni.py] Activity summary buckets=['meet.google.com', 'github.com', '', 'SS IMPLEMENTATION MINI PROJECT.docx - Word', 'Save As', 'Downloads', 'MySQL Workbench', 'leetcode.com', 'localhost:8000', 'web.whatsapp.com', 'MyRemoteDesk', 'Desktop', 'Compressing...', 'Open', 'Unknown', 'System Settings - Accessibility', 'Electron - my-remote-desk', 'firefox -', 'ChatGPT Atlas -', 'Cursor -', 'MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams', 'MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams', 'MyRemoteDesk - myremotedesk', 'firefox', 'firefox - Intelligent Employee Monitoring', 'ChatGPT Atlas', 'pgAdmin 4 - pgAdmin 4', 'Notes - Notes – 109 notes', 'Notes', 'Finder', 'System Settings', 'System Settings -', 'System Settings - Privacy & Security', 'System Settings - Screen & System Audio Recording', 'System Settings - Displays', 'System Settings - Keyboard', 'Electron', 'Electron - Electron', 'Cursor', 'Notes -', 'firefox - (91) YouTube', 'Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform', 'System Settings - Automation'] durations=[316, 1, 90, 74, 12, 3, 28, 1, 31, 1, 3, 31, 16, 9, 19, 5, 137, 904, 835, 5334, 3, 9, 1, 5, 2, 2, 92, 84, 5, 1, 19, 31, 33, 62, 26, 15, 6, 5, 104, 21, 11, 46, 39]
+[2025-11-11T23:45:43.721669] [destroyApp.py] MonitoringDetails insert rows=1 title=meet.google.com
+[2025-11-11T18:15:43.723Z] Attendance stop recorded rows=1
+[2025-11-11T23:45:43.730715] [destroyApp.py] MonitoringDetails insert rows=1 title=github.com
+[2025-11-11T23:45:43.731642] [destroyApp.py] MonitoringDetails insert rows=1 title=
+[2025-11-11T23:45:43.732097] [destroyApp.py] MonitoringDetails insert rows=1 title=SS IMPLEMENTATION MINI PROJECT.docx - Word
+[2025-11-11T23:45:43.736458] [destroyApp.py] MonitoringDetails insert rows=1 title=Save As
+[2025-11-11T23:45:43.752876] [destroyApp.py] MonitoringDetails insert rows=1 title=Downloads
+[2025-11-11T23:45:43.762803] [destroyApp.py] MonitoringDetails insert rows=1 title=MySQL Workbench
+[2025-11-11T23:45:43.775472] [destroyApp.py] MonitoringDetails insert rows=1 title=leetcode.com
+[2025-11-11T23:45:43.776050] [destroyApp.py] MonitoringDetails insert rows=1 title=localhost:8000
+[2025-11-11T23:45:43.790231] [destroyApp.py] MonitoringDetails insert rows=1 title=web.whatsapp.com
+[2025-11-11T23:45:43.797662] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk
+[2025-11-11T23:45:43.799152] [destroyApp.py] MonitoringDetails insert rows=1 title=Desktop
+[2025-11-11T23:45:43.802446] [destroyApp.py] MonitoringDetails insert rows=1 title=Compressing...
+[2025-11-11T23:45:43.804397] [destroyApp.py] MonitoringDetails insert rows=1 title=Open
+[2025-11-11T23:45:43.813376] [destroyApp.py] MonitoringDetails insert rows=1 title=Unknown
+[2025-11-11T23:45:43.814336] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Accessibility
+[2025-11-11T23:45:43.832156] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - my-remote-desk
+[2025-11-11T23:45:43.834905] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox -
+[2025-11-11T23:45:43.836560] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas -
+[2025-11-11T23:45:43.837133] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor -
+[2025-11-11T23:45:43.837619] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams
+[2025-11-11T23:45:43.838164] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams
+[2025-11-11T23:45:43.838657] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk - myremotedesk
+[2025-11-11T23:45:43.858682] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox
+[2025-11-11T23:45:43.860326] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - Intelligent Employee Monitoring
+[2025-11-11T23:45:43.860918] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas
+[2025-11-11T23:45:43.864965] [destroyApp.py] MonitoringDetails insert rows=1 title=pgAdmin 4 - pgAdmin 4
+[2025-11-11T23:45:43.866465] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes - Notes – 109 notes
+[2025-11-11T23:45:43.867124] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes
+[2025-11-11T23:45:43.867598] [destroyApp.py] MonitoringDetails insert rows=1 title=Finder
+[2025-11-11T23:45:43.868140] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings
+[2025-11-11T23:45:43.868831] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings -
+[2025-11-11T23:45:43.874899] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Privacy & Security
+[2025-11-11T23:45:43.881301] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Screen & System Audio Recording
+[2025-11-11T23:45:43.903936] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Displays
+[2025-11-11T23:45:43.932564] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Keyboard
+[2025-11-11T23:45:43.986058] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron
+[2025-11-11T23:45:43.987872] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - Electron
+[2025-11-11T23:45:43.989791] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor
+[2025-11-11T23:45:44.014776] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes -
+[2025-11-11T23:45:44.020141] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - (91) YouTube
+[2025-11-11T23:45:44.023184] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform
+[2025-11-11T23:45:44.027473] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Automation
+[2025-11-11T18:15:44.082Z] Destroy python shell ended cleanly
+[2025-11-11T18:15:55.303Z] Monitoring flag value 1
+[2025-11-11T18:15:55.304Z] powerMonitor available=true
+[2025-11-11T18:15:55.304Z] Monitoring started
+[2025-11-11T18:15:55.307Z] Async loop scheduled for screenshots
+[2025-11-11T18:15:55.307Z] Scheduling initial async screenshot loop
+[2025-11-11T18:15:55.307Z] fullscreenScreenshot invoked
+[2025-11-11T23:45:55.465364] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T18:15:55.930Z] Login attendance IP lookup response | [object Object]
+[2025-11-11T18:15:55.938Z] Attendance start recorded rows=1
+[2025-11-11T23:45:59.538700] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:45:59.549063] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:11.463825] [moni.py] Active window changed from Cursor - to Electron - my-remote-desk
+[2025-11-11T23:49:11.568257] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:15.706459] [moni.py] Active window changed from Electron - my-remote-desk to System Settings
+[2025-11-11T23:49:15.814335] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:17.331183] [moni.py] Active window changed from System Settings to System Settings -
+[2025-11-11T23:49:17.342213] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:23.061236] [moni.py] Active window changed from System Settings - to System Settings - Privacy & Security
+[2025-11-11T23:49:23.841684] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:25.286140] [moni.py] Active window changed from System Settings - Privacy & Security to System Settings - Screen & System Audio Recording
+[2025-11-11T23:49:25.364597] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:29.986374] [moni.py] Active window changed from System Settings - Screen & System Audio Recording to Electron - my-remote-desk
+[2025-11-11T23:49:30.015002] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:31.689510] [moni.py] Active window changed from Electron - my-remote-desk to Cursor -
+[2025-11-11T23:49:31.698164] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:55.705293] [moni.py] Active window changed from Cursor - to firefox -
+[2025-11-11T23:49:56.267783] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:57.628228] [moni.py] Active window changed from firefox - to ChatGPT Atlas -
+[2025-11-11T23:49:57.630682] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:49:59.126360] [moni.py] Active window changed from ChatGPT Atlas - to firefox -
+[2025-11-11T23:49:59.128833] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:50:00.622313] [moni.py] Active window changed from firefox - to Cursor -
+[2025-11-11T23:50:00.624871] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:51:48.477396] [moni.py] Active window changed from Cursor - to Cursor
+[2025-11-11T23:51:48.748121] [moni.py] monitoring row inserted count=1
+[2025-11-11T23:51:50.095021] [moni.py] Active window changed from Cursor to Electron - my-remote-desk
+[2025-11-11T23:51:50.105276] [moni.py] monitoring row inserted count=1
+[2025-11-11T18:21:50.410Z] Monitoring flag value 0
+[2025-11-11T18:21:50.434Z] Monitoring stop requested
+[2025-11-11T18:21:50.822Z] PythonShell closed (code=undefined, signal=undefined)
+[2025-11-11T18:21:50.823Z] Python shell ended cleanly
+[2025-11-11T23:51:51.077268] [moni.py] moni.py connected to PostgreSQL
+[2025-11-11T23:51:51.091880] [destroyApp.py] destroyApp.py connected to PostgreSQL
+[2025-11-11T23:51:51.098015] [moni.py] Activity summary buckets=['meet.google.com', 'github.com', '', 'SS IMPLEMENTATION MINI PROJECT.docx - Word', 'Save As', 'Downloads', 'MySQL Workbench', 'leetcode.com', 'localhost:8000', 'web.whatsapp.com', 'MyRemoteDesk', 'Desktop', 'Compressing...', 'Open', 'Unknown', 'System Settings - Accessibility', 'Electron - my-remote-desk', 'firefox -', 'ChatGPT Atlas -', 'Cursor -', 'MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams', 'MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams', 'MyRemoteDesk - myremotedesk', 'firefox', 'firefox - Intelligent Employee Monitoring', 'ChatGPT Atlas', 'pgAdmin 4 - pgAdmin 4', 'Notes - Notes – 109 notes', 'Notes', 'Finder', 'System Settings', 'System Settings -', 'System Settings - Privacy & Security', 'System Settings - Screen & System Audio Recording', 'System Settings - Displays', 'System Settings - Keyboard', 'Electron', 'Electron - Electron', 'Cursor', 'Notes -', 'firefox - (91) YouTube', 'Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform', 'System Settings - Automation'] durations=[316, 1, 90, 74, 12, 3, 28, 1, 31, 1, 3, 31, 16, 9, 19, 5, 163, 906, 836, 5699, 3, 9, 1, 5, 2, 2, 92, 84, 5, 1, 20, 37, 34, 66, 26, 15, 7, 5, 105, 21, 11, 46, 39]
+[2025-11-11T18:21:51.210Z] Logout attendance IP lookup response | [object Object]
+[2025-11-11T23:51:51.240635] [destroyApp.py] MonitoringDetails insert rows=1 title=meet.google.com
+[2025-11-11T23:51:51.241404] [destroyApp.py] MonitoringDetails insert rows=1 title=github.com
+[2025-11-11T18:21:51.241Z] Attendance stop recorded rows=1
+[2025-11-11T23:51:51.242475] [destroyApp.py] MonitoringDetails insert rows=1 title=
+[2025-11-11T23:51:51.243082] [destroyApp.py] MonitoringDetails insert rows=1 title=SS IMPLEMENTATION MINI PROJECT.docx - Word
+[2025-11-11T23:51:51.243947] [destroyApp.py] MonitoringDetails insert rows=1 title=Save As
+[2025-11-11T23:51:51.244606] [destroyApp.py] MonitoringDetails insert rows=1 title=Downloads
+[2025-11-11T23:51:51.247208] [destroyApp.py] MonitoringDetails insert rows=1 title=MySQL Workbench
+[2025-11-11T23:51:51.248027] [destroyApp.py] MonitoringDetails insert rows=1 title=leetcode.com
+[2025-11-11T23:51:51.248615] [destroyApp.py] MonitoringDetails insert rows=1 title=localhost:8000
+[2025-11-11T23:51:51.249004] [destroyApp.py] MonitoringDetails insert rows=1 title=web.whatsapp.com
+[2025-11-11T23:51:51.249344] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk
+[2025-11-11T23:51:51.249715] [destroyApp.py] MonitoringDetails insert rows=1 title=Desktop
+[2025-11-11T23:51:51.250118] [destroyApp.py] MonitoringDetails insert rows=1 title=Compressing...
+[2025-11-11T23:51:51.250480] [destroyApp.py] MonitoringDetails insert rows=1 title=Open
+[2025-11-11T23:51:51.250834] [destroyApp.py] MonitoringDetails insert rows=1 title=Unknown
+[2025-11-11T23:51:51.252751] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Accessibility
+[2025-11-11T23:51:51.253319] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - my-remote-desk
+[2025-11-11T23:51:51.253846] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox -
+[2025-11-11T23:51:51.254264] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas -
+[2025-11-11T23:51:51.255949] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor -
+[2025-11-11T23:51:51.256305] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Power half hour special: Great Place to Work launch (External) | Microsoft Teams
+[2025-11-11T23:51:51.257318] [destroyApp.py] MonitoringDetails insert rows=1 title=MSTeams - Chat | Sai Ajeeth Reddy Gade | Microsoft Teams
+[2025-11-11T23:51:51.258845] [destroyApp.py] MonitoringDetails insert rows=1 title=MyRemoteDesk - myremotedesk
+[2025-11-11T23:51:51.259229] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox
+[2025-11-11T23:51:51.260469] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - Intelligent Employee Monitoring
+[2025-11-11T23:51:51.261303] [destroyApp.py] MonitoringDetails insert rows=1 title=ChatGPT Atlas
+[2025-11-11T23:51:51.261719] [destroyApp.py] MonitoringDetails insert rows=1 title=pgAdmin 4 - pgAdmin 4
+[2025-11-11T23:51:51.264358] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes - Notes – 109 notes
+[2025-11-11T23:51:51.265773] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes
+[2025-11-11T23:51:51.266116] [destroyApp.py] MonitoringDetails insert rows=1 title=Finder
+[2025-11-11T23:51:51.266399] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings
+[2025-11-11T23:51:51.266780] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings -
+[2025-11-11T23:51:51.267325] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Privacy & Security
+[2025-11-11T23:51:51.267750] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Screen & System Audio Recording
+[2025-11-11T23:51:51.268072] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Displays
+[2025-11-11T23:51:51.268542] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Keyboard
+[2025-11-11T23:51:51.268899] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron
+[2025-11-11T23:51:51.269422] [destroyApp.py] MonitoringDetails insert rows=1 title=Electron - Electron
+[2025-11-11T23:51:51.269861] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor
+[2025-11-11T23:51:51.270394] [destroyApp.py] MonitoringDetails insert rows=1 title=Notes -
+[2025-11-11T23:51:51.270878] [destroyApp.py] MonitoringDetails insert rows=1 title=firefox - (91) YouTube
+[2025-11-11T23:51:51.271198] [destroyApp.py] MonitoringDetails insert rows=1 title=Cursor - ViewMoniLogs.html — MyRemoteDesk-Complete-Workspace-Integrated-Platform
+[2025-11-11T23:51:51.274900] [destroyApp.py] MonitoringDetails insert rows=1 title=System Settings - Automation
+[2025-11-11T18:21:51.294Z] Destroy python shell ended cleanly

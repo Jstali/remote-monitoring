@@ -6,6 +6,12 @@
   "scripts": {
     "start": "./node_modules/.bin/electron ."
   },
+  "build": {
+    "appId": "com.stalin.myremotedesk",
+    "mac": {
+      "category": "public.app-category.productivity"
+    }
+  },
   "license": "CC0-1.0",
   "devDependencies": {
   },

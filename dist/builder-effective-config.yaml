@@ -1,0 +1,15 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.stalin.myremotedesk
+productName: MyRemoteDesk
+files:
+  - filter:
+      - '**/*'
+      - '!**/venv/**/*'
+      - '!**/node_modules/.cache'
+      - '!**/*.log'
+mac:
+  category: public.app-category.productivity
+  target: dir
+electronVersion: 33.0.0

@@ -2,8 +2,22 @@ const electron = require("electron");
 let { PythonShell } = require("python-shell");
 const path = require("path");
 const fs = require("fs");
-const { desktopCapturer } = require("electron");
-const powerMonitor = electron.remote.powerMonitor;
+const { desktopCapturer } = electron;
+
+let powerMonitor = null;
+try {
+  powerMonitor = electron.powerMonitor || (electron.remote ? electron.remote.powerMonitor : null);
+} catch (err) {
+  console.error("Failed to resolve powerMonitor via electron.remote", err);
+}
+
+if (!powerMonitor) {
+  console.warn("powerMonitor API is not available; power events will be disabled in the desktop client.");
+  powerMonitor = {
+    on: () => {},
+    removeAllListeners: () => {},
+  };
+}
 const { Pool } = require("pg");
 const axios = require("axios");
 
@@ -11,7 +25,7 @@ const logDir = path.join(__dirname, "..", "logs");
 if (!fs.existsSync(logDir)) {
   fs.mkdirSync(logDir, { recursive: true });
 }
-const logFilePath = path.join(logDir, "monitoring.log");
+const logFilePath = path.join(logDir, "application.log");
 
 function logMessage(message, error = null) {
   const entry = `[${new Date().toISOString()}] ${message}${error ? ` | ${error}` : ""}\n`;
@@ -55,20 +69,32 @@ logMessage(`Loaded session for employee ${e_name || "unknown"} (${e_id || "-"}),
 
 function getTimeStamp() {
   var today = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
   var date =
-    today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+    today.getFullYear() +
+    "-" +
+    pad(today.getMonth() + 1) +
+    "-" +
+    pad(today.getDate());
   var time =
-    today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-  var dateTime = date + " " + time;
-
-  return dateTime;
+    pad(today.getHours()) +
+    ":" +
+    pad(today.getMinutes()) +
+    ":" +
+    pad(today.getSeconds());
+  return date + " " + time;
 }
 
 function getDateOnly() {
   var today = new Date();
-  var date =
-    today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-  return date;
+  const pad = (n) => String(n).padStart(2, "0");
+  return (
+    today.getFullYear() +
+    "-" +
+    pad(today.getMonth() + 1) +
+    "-" +
+    pad(today.getDate())
+  );
 }
 
 function pushPowerLogsToDB(pm_status, pm_log_ts, e_id_id, o_id_id) {
@@ -88,6 +114,8 @@ function fullscreenScreenshot(callback, imageFormat) {
   var _this = this;
   this.callback = callback;
   imageFormat = imageFormat || "image/jpeg";
+
+  logMessage("fullscreenScreenshot invoked");
 
   this.handleStream = (stream) => {
     // Create hidden video tag
@@ -112,7 +140,9 @@ function fullscreenScreenshot(callback, imageFormat) {
 
       if (_this.callback) {
         // Save screenshot to base64
-        _this.callback(canvas.toDataURL(imageFormat));
+        const payload = canvas.toDataURL(imageFormat);
+        logMessage(`Screenshot captured, length=${payload.length}`);
+        _this.callback(payload);
       } else {
         logMessage("Screenshot callback is missing");
       }
@@ -133,9 +163,18 @@ function fullscreenScreenshot(callback, imageFormat) {
     logMessage("Screen capture error", e);
   };
 
-  desktopCapturer.getSources(
-    { types: ["window", "screen"] },
-    (_ignore, sources) => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    logMessage(
+      "Screen capture error",
+      "navigator.mediaDevices.getUserMedia is not available in this context"
+    );
+    return;
+  }
+
+  desktopCapturer
+    .getSources({ types: ["window", "screen"] })
+    .then((sources) => {
+      logMessage(`desktopCapturer returned ${sources.length} sources`);
       for (const source of sources) {
         // Filter: main screen
         if (
@@ -158,16 +197,32 @@ function fullscreenScreenshot(callback, imageFormat) {
               },
             })
             .then((stream) => {
-              handleStream(stream);
+              logMessage(`getUserMedia resolved for source ${source.name}`);
+              if (typeof _this.handleStream === "function") {
+                _this.handleStream(stream);
+              } else {
+                logMessage("handleStream is not defined when attempting screenshot");
+              }
             })
             .catch((e) => {
-              handleError(e);
+              logMessage(
+                `getUserMedia rejected for source ${source.name}`,
+                e && (e.message || e.name || e)
+              );
+              if (typeof _this.handleError === "function") {
+                _this.handleError(e);
+              } else {
+                logMessage("handleError is not defined when attempting screenshot", e);
+              }
             });
           return;
         }
       }
-    }
-  );
+      logMessage("No matching desktop capture source found");
+    })
+    .catch((error) => {
+      logMessage("desktopCapturer.getSources failed", error && (error.message || error));
+    });
 }
 
 function pushStartAttendanceLogsToDB(
@@ -282,6 +337,7 @@ function monitoringApp(flag) {
   var options = {
     scriptPath: path.join(__dirname, "/../engine/"),
     args: [myJSON],
+    pythonPath: process.env.MYREMOTE_PYTHON || "python3",
   };
 
   logMessage(`Monitoring flag value ${flag}`);
@@ -291,6 +347,7 @@ function monitoringApp(flag) {
   if (flag === "1") {
     loop_is_stopped = true;
     logMessage("Monitoring started");
+    logMessage(`powerMonitor available=${!!powerMonitor && typeof powerMonitor.on === "function"}`);
 
     document.getElementById("start").style.visibility = "hidden";
     document.getElementById("stop").style.visibility = "visible";
@@ -300,6 +357,12 @@ function monitoringApp(flag) {
     loginMarkAttendance();
 
     global.pyshell = new PythonShell("initApp.py", options);
+    global.pyshell.on("error", (err) => {
+      logMessage("PythonShell error", err && err.message ? err.message : err);
+    });
+    global.pyshell.on("close", (code, signal) => {
+      logMessage(`PythonShell closed (code=${code}, signal=${signal})`);
+    });
 
     const runAsync = () => {
       if (loop_is_stopped) {
@@ -332,6 +395,7 @@ function monitoringApp(flag) {
       }
     };
 
+    logMessage("Scheduling initial async screenshot loop");
     logMessage("return: ", runAsync());
 
     powerMonitor.on("suspend", () => {
@@ -389,20 +453,24 @@ function monitoringApp(flag) {
 
     pyshell.end(function (err) {
       if (err) {
-        logMessage("Python shell ended with error", err.message || err);
+        const detail = err.stack || err.message || String(err);
+        logMessage("Python shell ended with error", detail);
       } else {
         logMessage("Python shell ended cleanly");
       }
     });
 
     python_process = pyshell.childProcess;
-    python_process.kill("SIGINT");
+    if (python_process && python_process.kill) {
+      python_process.kill("SIGINT");
+    }
 
     let destroyPyshell = new PythonShell("destroyApp.py", options);
 
     destroyPyshell.end(function (err) {
       if (err) {
-        logMessage("Destroy python shell ended with error", err.message || err);
+        const detail = err.stack || err.message || String(err);
+        logMessage("Destroy python shell ended with error", detail);
       } else {
         logMessage("Destroy python shell ended cleanly");
       }

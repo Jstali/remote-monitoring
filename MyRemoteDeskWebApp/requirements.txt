@@ -16,3 +16,5 @@ pytz==2024.1
 python-dateutil==2.8.2
 python-decouple==3.8
 
+password-generator==0.1.0
+reportlab==4.1.0

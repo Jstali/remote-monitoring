@@ -57,6 +57,29 @@ Check on localhost:3000
 </code>
 </pre>
 
+## NEW MONITORING DASHBOARD & EXPORTS
+
+- Organisation users can now access a consolidated monitoring dashboard at `http://localhost:8000/org-monitoring-dashboard`.
+- The page supports date range and multi-employee filters, summary cards, and inline previews of app usage, detailed activity, screenshots, and power events.
+- Export buttons provide one-click downloads:
+  - CSV exports for app usage, detailed logs, and power events.
+  - ZIP archive containing all filtered screenshots.
+  - PDF report with a summary snapshot and recent highlights.
+
+## MONITORING API
+
+Authenticated organisation sessions (or token clients providing `org_id`) can query monitoring data via the following endpoints. Append `?format=csv` to receive a streamed CSV export instead of JSON. Optional query parameters: `employee_id` (repeatable), `start_date` (`YYYY-MM-DD`), `end_date`, `limit`, `offset`, and `include_img=true` for screenshots.
+
+| Endpoint | Description |
+| --- | --- |
+| `GET /api/monitoring/logs/` | App/window switch history |
+| `GET /api/monitoring/detail/` | Detailed time tracking entries |
+| `GET /api/monitoring/screenshots/` | Screenshot metadata (and base64 data when `include_img=true`) |
+| `GET /api/monitoring/power/` | Power/suspend/lock events |
+| `GET /api/monitoring/summary/` | Aggregated counts and totals |
+
+Token clients should obtain a DRF auth token and include it via `Authorization: Token <token>` together with an `org_id` query parameter.
+
 ## PROPOSED SYSTEM
 # A) Employee Management System
 1) Login, Register, Forgot Password, Change Password, OTP Verification [Both sides Organization & Employee]

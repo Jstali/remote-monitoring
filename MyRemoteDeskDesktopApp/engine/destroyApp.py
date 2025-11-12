@@ -8,7 +8,7 @@ import datetime
 
 LOG_DIR = os.path.join(os.path.dirname(__file__), '..', 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)
-LOG_PATH = os.path.join(LOG_DIR, 'monitoring.log')
+LOG_PATH = os.path.join(LOG_DIR, 'application.log')
 
 def log_message(message):
     timestamp = datetime.datetime.now().isoformat()
@@ -34,7 +34,7 @@ o_id = json_object["o_id"]
 
 for w, t in moni.show_activity():
     today = date.today()
-    sql = "INSERT INTO MonitoringDetails (md_title, md_total_time_seconds, md_date, e_id_id, o_id_id) VALUES (%s, %s, %s, %s, %s)"
+    sql = 'INSERT INTO "MonitoringDetails" (md_title, md_total_time_seconds, md_date, e_id_id, o_id_id) VALUES (%s, %s, %s, %s, %s)'
     val = (w, t, today, e_id, o_id)
     cursordb.execute(sql, val)
     connectiondb.commit()
